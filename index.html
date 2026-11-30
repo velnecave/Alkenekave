@@ -1243,7 +1243,7 @@ function sourceRow(id,u){const b=CAT[id];if(!b||!b.mine||(!b.link&&!b.pdf))retur
 
 /* ---------- reproductor fijo para seguir el texto ---------- */
 let AUDIO=null,pRate=LS("pinkas-rate")||1;
-async function loadAudio(){if(AUDIO)return AUDIO;try{const r=await fetch("data/audio.json");AUDIO=r.ok?await r.json():{}}catch(e){AUDIO={}}return AUDIO}
+async function loadAudio(){if(AUDIO)return AUDIO;try{const r=await fetch("data/audio.json"+(window.__STANDALONE&&navigator.onLine?"?t="+Date.now():""));AUDIO=r.ok?await r.json():{}}catch(e){AUDIO={}}return AUDIO}
 function audioFor(id,u){const list=[];const a=AUDIO&&AUDIO[id]&&AUDIO[id][String(u)];if(a)a.forEach(x=>list.push({src:x.src,title:x.title}));
   media.filter(m=>m.mk==="audio"&&m.book===id&&String(m.unit)===String(u)&&m.seg==null).forEach(m=>list.push({src:"_blob/"+m.asset,title:m.name||"Grabación"}));return list}
 function drawPlayer(box,id,u){drawPlayerList(box,audioFor(id,u))}
