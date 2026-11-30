@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1c3faa"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="על כן נקוה לך">
-<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796046401"</script><script src="shim.js"></script><script src="sync.js"></script>
+<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796049838"</script><script src="shim.js"></script><script src="sync.js"></script>
 <title>על כן נקוה לך</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Noto+Sans+Hebrew:wght@400;500;600&family=Noto+Rashi+Hebrew:wght@400;600&display=swap">
@@ -1035,10 +1035,12 @@ function sagesBox(rd){const gc=rd.querySelector(".dg");if(!gc)return;if(!PEOPLE|
   [...groups.values()].sort((a,b)=>a.k-b.k).forEach(g=>{const row=el("div","sgrow");row.append(el("span","sglab",g.lab));const L=el("span","sglist");
     g.items.sort((a,b)=>b.n-a.n).forEach(x=>{const c=el("button","sgchip",x.name+(x.n>1?" ×"+x.n:""));c.type="button";c.onclick=()=>openSage(x.name,x.p?x.p.id:null);L.append(c)});row.append(L);box.append(row)});
   gc.prepend(box)}
-function keepPos(fn){const y=scrollY;const rc=document.querySelector(".dr");const ry=rc?rc.scrollTop:0;const lock=Date.now();window.__keepY={y,ry,until:lock+1500};fn();
+function unitSig(){const s=cur();return s.book+"|"+s.unit+"|"+JSON.stringify(docs.filter(d=>(d.book===s.book&&String(d.unit)===String(s.unit))||d.id==="p_"+s.book).map(d=>[d.id,d.updated||d.at||0,d.text||"",d.done?d.done[s.unit]||0:0]))}
+["touchstart","touchmove","wheel","keydown","pointerdown"].forEach(ev=>addEventListener(ev,()=>{window.__keepY=null},{passive:true,capture:true}));
+function keepPos(fn){const y=scrollY;const rc=document.querySelector(".dr");const ry=rc?rc.scrollTop:0;const lock=Date.now();window.__keepY={y,ry,until:lock+4000};fn();
   const restore=()=>{const k=window.__keepY;if(!k||Date.now()>k.until)return;if(Math.abs(scrollY-k.y)>4)scrollTo(0,k.y);const r2=document.querySelector(".dr");if(r2&&k.ry&&Math.abs(r2.scrollTop-k.ry)>4){r2.dataset.man="1";r2.dataset.mt=Date.now();r2.scrollTop=k.ry}};
-  restore();requestAnimationFrame(restore);setTimeout(restore,120);setTimeout(restore,400);setTimeout(restore,900)}
-function drawText0(U,rd,id,u){drawTextCore(U,rd,id,u);addHaft(rd,id,u);if(curNameMode&&!hide["__rab"])sagesBox(rd)}
+  restore();requestAnimationFrame(restore);setTimeout(restore,120);setTimeout(restore,400);setTimeout(restore,900);setTimeout(restore,1800);setTimeout(restore,3000)}
+function drawText0(U,rd,id,u){try{window.__usig=unitSig()}catch(e){}drawTextCore(U,rd,id,u);addHaft(rd,id,u);if(curNameMode&&!hide["__rab"])sagesBox(rd)}
 function drawTextCore(U,rd,id,u){rd.innerHTML="";curTermMode=(isDaf(id)||["k_darkhei","k_chajes","k_sherira","k_rambam"].includes(id))?1:0;if(isDaf(id))LS("pinkas-lastg",id);sidePanel.extra=[halComm(id,u,U,"R"),halComm(id,u,U,"G"),halComm(id,u,U,"F"),halComm(id,u,U,"H"),halComm(id,u,U,"T"),smzComm(id,u),chnComm(id,u)].filter(Boolean);const b=CAT[id];curNameMode=(isDaf(id)||catOf(id)==="yer")?2:catOf(id)==="mishna"?1:0;curAnch=anchorMap(id,u);const vis=(U.c||[]).filter(c=>!hide[c[0]]);const inl=inlineMap(id,u);const cat=catOf(id);
   const daf=isDaf(id);function flow(from,to,lead,T){let p=el("p");for(let i=from;i<to;i++){const t=U.t[i];if(!t)continue;if(daf&&/^\s*(מתני[׳']|גמ[׳'])/.test(t)&&p.childNodes.length){T.append(p);p=el("p")}if(lead)p.append(lead(i));p.append(segSpan(i,t),document.createTextNode(" "));if(daf&&/:\s*$/.test(t)&&i<to-1){T.append(p);T.append(el("div","sug"));p=el("p");continue}
       if(inl[i]){T.append(p);T.append(inlBlock(inl[i]));p=el("p")}}if(p.childNodes.length)T.append(p)}
@@ -1594,7 +1596,7 @@ render();
       const a=document.activeElement;const inView=a&&(a.tagName==="TEXTAREA"||a.tagName==="INPUT")&&$("view").contains(a);
       const sel=getSelection&&String(getSelection()).trim();
       if(inView){const val=a.value,id=a.id,y=scrollY;render();const n=id&&$(id);if(n){n.value=val;n.focus()}scrollTo(0,y)}
-      else if(!sel){if(cur().v==="unit"){keepPos(()=>render())}else render()}},()=>toast("Se perdió la conexión. Recarga la página."))}
+      else if(!sel){if(cur().v==="unit"){const sg=unitSig();if(sg===window.__usig)return;window.__usig=sg;keepPos(()=>render())}else render()}},()=>toast("Se perdió la conexión. Recarga la página."))}
   else{store=localStore();split();ready=true;render();applySeed()}})();
 })();
 </script>
