@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1c3faa"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="על כן נקוה לך">
-<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script src="shim.js"></script><script src="sync.js"></script>
+<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796044750"</script><script src="shim.js"></script><script src="sync.js"></script>
 <title>על כן נקוה לך</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Noto+Sans+Hebrew:wght@400;500;600&family=Noto+Rashi+Hebrew:wght@400;600&display=swap">
@@ -680,7 +680,7 @@ function vHome(v){
   {v.append(el("div","gh","Respaldo y ajustes"));const r=el("div","row");r.style.cssText="padding:10px 0;flex-wrap:wrap;gap:8px";
     if(docs.length&&downloads){const b=el("button","btn","Exportar todo lo que escribí (texto)");b.onclick=exportAll;r.append(b);const bj=el("button","btn","Guardar respaldo completo (.json)");bj.onclick=exportBackup;r.append(bj)}
     const bi=el("button","btn","Cargar un respaldo");bi.onclick=()=>{const f=$("bkIn");f.value="";f.click()};r.append(bi);
-    if(window.__STANDALONE){const bo=el("button","btn","Descargar todos los libros para usar sin señal");bo.onclick=()=>window.__offlineAll&&window.__offlineAll(bo);r.append(bo);
+    if(window.__STANDALONE){const vv=el("div","tiny","Versión "+(window.__VER||"?")+" · "+(navigator.serviceWorker&&navigator.serviceWorker.controller?"modo sin señal activo":"sin modo sin señal"));vv.style.width="100%";r.append(vv);const bu=el("button","btn","Actualizar la app ahora");bu.onclick=async()=>{try{const rg=await navigator.serviceWorker.getRegistrations();for(const g of rg)await g.unregister();const ks=await caches.keys();for(const k of ks)if(k.startsWith("shell-"))await caches.delete(k);const c=await caches.open("data-v1");for(const q of await c.keys())if(/\/data\/[^/]+\.json/.test(q.url))await c.delete(q)}catch(e){}location.reload()};r.append(bu);const bo=el("button","btn","Descargar todos los libros para usar sin señal");bo.onclick=()=>window.__offlineAll&&window.__offlineAll(bo);r.append(bo);
       const bk=el("button","btn",(LS("pinkas-apikey")?"Cambiar":"Poner")+" clave de Claude (para «✦ Preguntar»)");bk.onclick=()=>{const k=prompt("Pega tu clave de API de Anthropic (empieza con sk-ant-). Se guarda solo en este aparato. Déjalo vacío para quitarla.",LS("pinkas-apikey")||"");if(k!==null){LS("pinkas-apikey",k.trim()||"");toast(k.trim()?"Clave guardada":"Clave quitada");render()}};r.append(bk);
       if(window.__syncUI)window.__syncUI(r)}
     v.append(r)}
