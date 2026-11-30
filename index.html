@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1c3faa"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="על כן נקוה לך">
-<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796055435"</script><script src="shim.js"></script><script src="sync.js"></script>
+<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796075999"</script><script src="shim.js"></script><script src="sync.js"></script>
 <title>על כן נקוה לך</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Noto+Sans+Hebrew:wght@400;500;600&family=Noto+Rashi+Hebrew:wght@400;600&display=swap">
@@ -1277,7 +1277,8 @@ function sourceRow(id,u){const b=CAT[id];if(!b||!b.mine||(!b.link&&!b.pdf))retur
 /* ---------- reproductor fijo para seguir el texto ---------- */
 let AUDIO=null,pRate=LS("pinkas-rate")||1;
 async function loadAudio(){if(AUDIO)return AUDIO;try{const r=await fetch("data/audio.json"+(window.__STANDALONE&&navigator.onLine?"?t="+Date.now():""));AUDIO=r.ok?await r.json():{}}catch(e){AUDIO={}}
-  [["t_Proverbs","Mishlei",31],["t_Ecclesiastes","Kohelet",12]].forEach(([b,n,k])=>{const A=AUDIO[b]=AUDIO[b]||{};for(let i=1;i<=k;i++){const L=A[i]=A[i]||[];L.push({src:"https://cdn.tanachstudy.com/archives/Ketuvim/"+n+"/recordings/mr-max-tawil-"+n.toLowerCase()+"-"+i+"-teamim.mp3",title:"קריאה בטעמים – Max Tawil (TanachStudy)"})}});
+  [["t_Proverbs","Mishlei",31],["t_Ecclesiastes","Kohelet",12]].forEach(([b,n,k])=>{const A=AUDIO[b]=AUDIO[b]||{};for(let i=1;i<=k;i++){const L=A[i]=A[i]||[];if(!L.some(x=>/Tawil/.test(x.title)))L.push({src:"https://cdn.tanachstudy.com/archives/Ketuvim/"+n+"/recordings/mr-max-tawil-"+n.toLowerCase()+"-"+i+"-teamim.mp3",title:"קריאה בטעמים – Max Tawil (TanachStudy)"})}});
+  {const A=AUDIO.g_Berakhot=AUDIO.g_Berakhot||{};for(let d=2;d<=64;d++){const L=A[d]=A[d]||[];if(!L.some(x=>/Soffer/.test(x.title)))L.push({src:"https://cdn.tanachstudy.com/archives/talmud/zeraim/berachot/zeraim-berachot-"+d+"-mr-joey-soffer.mp3",title:"ברכות דף "+heNum(d)+" · Mr Joey Soffer (TanachStudy)"})}}
   return AUDIO}
 function audioFor(id,u){const list=[];const a=AUDIO&&AUDIO[id]&&AUDIO[id][String(u)];if(a)a.forEach(x=>list.push({src:x.src,title:x.title}));
   media.filter(m=>m.mk==="audio"&&m.book===id&&String(m.unit)===String(u)&&m.seg==null).forEach(m=>list.push({src:"_blob/"+m.asset,title:m.name||"Grabación"}));return list}
