@@ -39,6 +39,6 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch
   window.__offlineAll=async btn=>{const reg=await navigator.serviceWorker.ready;const list=await (await fetch("files.json")).json();
     btn.disabled=true;navigator.serviceWorker.onmessage=e=>{const m=e.data||{};if(m.t==="prog")btn.textContent="Descargando… "+m.done+" de "+m.total;if(m.t==="done"){btn.textContent="✓ Todo descargado para usar sin señal";btn.disabled=false}};
     reg.active.postMessage({t:"precache",list})};
-  let reloading=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(reloading)return;reloading=true;location.reload()})}
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{try{const t=document.getElementById("toast");if(t){t.textContent="Hay una versión nueva: se verá la próxima vez que abras la app.";t.hidden=false;setTimeout(()=>t.hidden=true,4000)}}catch(e){}})}
 window.addEventListener("online",()=>{window.__sync&&window.__sync.run()});
 })();

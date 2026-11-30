@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1c3faa"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="על כן נקוה לך">
-<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796045308"</script><script src="shim.js"></script><script src="sync.js"></script>
+<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796046401"</script><script src="shim.js"></script><script src="sync.js"></script>
 <title>על כן נקוה לך</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Noto+Sans+Hebrew:wght@400;500;600&family=Noto+Rashi+Hebrew:wght@400;600&display=swap">
@@ -1008,9 +1008,9 @@ function chnComm(id,u){if(!CHN||!CHN.length)return null;const out=[];PRS.forEach
     out.push([0,()=>el("div","xrt","פרשת "+r[0]+" · "+ms.length+" מצוות (מצוה "+heNum(ms[0][0])+(ms.length>1?"–"+heNum(ms[ms.length-1][0]):"")+")")]);ms.forEach(m=>out.push([0,()=>chnCard(m)]))});
   if(!out.length)return null;out.unshift([0,()=>{const d=el("div","tiny","ספר החינוך por parashá (texto de Sefaria; división por parashá según el índice del ספר החינוך).");d.dir="ltr";d.style.textAlign="left";return d}]);return ["ספר החינוך",out]}
 function drawText(U,rd,id,u){drawText0(U,rd,id,u);
-  if(PRS.some(r=>r[1]===id)&&!CHN){loadCHN().then(()=>{const st=cur();if(rd.isConnected&&st.book===id&&+st.unit===+u&&chnComm(id,u))drawText0(U,rd,id,u)})}
-  if(PRS.some(r=>r[1]===id)&&!SMZ){loadSMZ().then(()=>{const st=cur();if(rd.isConnected&&st.book===id&&+st.unit===+u&&smzComm(id,u))drawText0(U,rd,id,u)})}
-  if(/^(m_|g_|rif_|u_|h_SA_|r_)/.test(id)&&XREF[id]===undefined){XREF[id]=null;loadXB(id.startsWith("h_SA")?"h":id.split("_")[0]).then(B=>{XREF[id]=(B&&B[id])||{};const st=cur();if(rd.isConnected&&st.book===id&&+st.unit===+u&&(halComm(id,u,U,"H")||halComm(id,u,U,"T")||halComm(id,u,U,"F")||halComm(id,u,U,"G")||halComm(id,u,U,"R")))drawText0(U,rd,id,u)})}
+  if(PRS.some(r=>r[1]===id)&&!CHN){loadCHN().then(()=>{const st=cur();if(rd.isConnected&&st.book===id&&+st.unit===+u&&chnComm(id,u))keepPos(()=>drawText0(U,rd,id,u))})}
+  if(PRS.some(r=>r[1]===id)&&!SMZ){loadSMZ().then(()=>{const st=cur();if(rd.isConnected&&st.book===id&&+st.unit===+u&&smzComm(id,u))keepPos(()=>drawText0(U,rd,id,u))})}
+  if(/^(m_|g_|rif_|u_|h_SA_|r_)/.test(id)&&XREF[id]===undefined){XREF[id]=null;loadXB(id.startsWith("h_SA")?"h":id.split("_")[0]).then(B=>{XREF[id]=(B&&B[id])||{};const st=cur();if(rd.isConnected&&st.book===id&&+st.unit===+u&&(halComm(id,u,U,"H")||halComm(id,u,U,"T")||halComm(id,u,U,"F")||halComm(id,u,U,"G")||halComm(id,u,U,"R")))keepPos(()=>drawText0(U,rd,id,u))})}
   const st=cur();if(st.seg!=null&&st.book===id&&+st.unit===+u){const k=st.seg;delete st.seg;setTimeout(()=>{const sg=rd.querySelector('.seg[data-seg="'+k+'"]');if(sg){sg.scrollIntoView({block:"center"});sg.classList.remove("flash");void sg.offsetWidth;sg.classList.add("flash");const w=sg.closest(".dside"),rc=w&&w.querySelector(".dr");if(rc){setTimeout(()=>{rc.dataset.man="1";rc.dataset.mt=Date.now();rc.dataset.cur=String(k);rashiTo(rc,k,false)},60)}}},350)}}
 const HAFT=[[["t_Isaiah",42,5,42,21]],[["t_Isaiah",54,1,54,10]],[["t_Isaiah",40,27,41,16]],[["t_II_Kings",4,1,4,23]],[["t_I_Kings",1,1,1,31]],[["t_Malachi",1,1,2,7]],[["t_Hosea",11,7,12,12]],[["t_Obadiah",1,1,1,21]],[["t_Amos",2,6,3,8]],[["t_I_Kings",3,15,4,1]],[["t_Ezekiel",37,15,37,28]],[["t_I_Kings",2,1,2,12]],[["t_Jeremiah",1,1,2,3]],[["t_Ezekiel",28,25,29,21]],[["t_Jeremiah",46,13,46,28]],[["t_Judges",5,1,5,31]],[["t_Isaiah",6,1,6,13]],[["t_Jeremiah",34,8,34,22],["t_Jeremiah",33,25,33,26]],[["t_I_Kings",5,26,6,13]],[["t_Ezekiel",43,10,43,27]],[["t_I_Kings",18,20,18,39]],[["t_I_Kings",7,13,7,26]],[["t_I_Kings",7,40,7,50]],[["t_Isaiah",43,21,44,23]],[["t_Jeremiah",7,21,8,3],["t_Jeremiah",9,22,9,23]],[["t_II_Samuel",6,1,6,19]],[["t_II_Kings",4,42,5,19]],[["t_II_Kings",7,3,7,20]],[["t_Ezekiel",22,1,22,16]],[["t_Ezekiel",20,2,20,20]],[["t_Ezekiel",44,15,44,31]],[["t_Jeremiah",32,6,32,27]],[["t_Jeremiah",16,19,17,14]],[["t_Hosea",2,1,2,22]],[["t_Judges",13,2,13,25]],[["t_Zechariah",2,14,4,7]],[["t_Joshua",2,1,2,24]],[["t_I_Samuel",11,14,12,22]],[["t_Judges",11,1,11,33]],[["t_Micah",5,6,6,8]],[["t_I_Kings",18,46,19,21]],[["t_Jeremiah",1,1,2,3]],[["t_Jeremiah",2,4,2,28],["t_Jeremiah",4,1,4,2]],[["t_Isaiah",1,1,1,27]],[["t_Isaiah",40,1,40,26]],[["t_Isaiah",49,14,51,3]],[["t_Isaiah",54,11,55,5]],[["t_Isaiah",51,12,52,12]],[["t_Isaiah",54,1,54,10]],[["t_Isaiah",60,1,60,22]],[["t_Isaiah",61,10,63,9]],[["t_Isaiah",55,6,56,8]],[["t_II_Samuel",22,1,22,51]],[["t_Joshua",1,1,1,9]]];
 async function haftBlock(box,pi){const rs=HAFT[pi];if(!rs)return;const r=PRS[pi];box.innerHTML="";
@@ -1035,6 +1035,9 @@ function sagesBox(rd){const gc=rd.querySelector(".dg");if(!gc)return;if(!PEOPLE|
   [...groups.values()].sort((a,b)=>a.k-b.k).forEach(g=>{const row=el("div","sgrow");row.append(el("span","sglab",g.lab));const L=el("span","sglist");
     g.items.sort((a,b)=>b.n-a.n).forEach(x=>{const c=el("button","sgchip",x.name+(x.n>1?" ×"+x.n:""));c.type="button";c.onclick=()=>openSage(x.name,x.p?x.p.id:null);L.append(c)});row.append(L);box.append(row)});
   gc.prepend(box)}
+function keepPos(fn){const y=scrollY;const rc=document.querySelector(".dr");const ry=rc?rc.scrollTop:0;const lock=Date.now();window.__keepY={y,ry,until:lock+1500};fn();
+  const restore=()=>{const k=window.__keepY;if(!k||Date.now()>k.until)return;if(Math.abs(scrollY-k.y)>4)scrollTo(0,k.y);const r2=document.querySelector(".dr");if(r2&&k.ry&&Math.abs(r2.scrollTop-k.ry)>4){r2.dataset.man="1";r2.dataset.mt=Date.now();r2.scrollTop=k.ry}};
+  restore();requestAnimationFrame(restore);setTimeout(restore,120);setTimeout(restore,400);setTimeout(restore,900)}
 function drawText0(U,rd,id,u){drawTextCore(U,rd,id,u);addHaft(rd,id,u);if(curNameMode&&!hide["__rab"])sagesBox(rd)}
 function drawTextCore(U,rd,id,u){rd.innerHTML="";curTermMode=(isDaf(id)||["k_darkhei","k_chajes","k_sherira","k_rambam"].includes(id))?1:0;if(isDaf(id))LS("pinkas-lastg",id);sidePanel.extra=[halComm(id,u,U,"R"),halComm(id,u,U,"G"),halComm(id,u,U,"F"),halComm(id,u,U,"H"),halComm(id,u,U,"T"),smzComm(id,u),chnComm(id,u)].filter(Boolean);const b=CAT[id];curNameMode=(isDaf(id)||catOf(id)==="yer")?2:catOf(id)==="mishna"?1:0;curAnch=anchorMap(id,u);const vis=(U.c||[]).filter(c=>!hide[c[0]]);const inl=inlineMap(id,u);const cat=catOf(id);
   const daf=isDaf(id);function flow(from,to,lead,T){let p=el("p");for(let i=from;i<to;i++){const t=U.t[i];if(!t)continue;if(daf&&/^\s*(מתני[׳']|גמ[׳'])/.test(t)&&p.childNodes.length){T.append(p);p=el("p")}if(lead)p.append(lead(i));p.append(segSpan(i,t),document.createTextNode(" "));if(daf&&/:\s*$/.test(t)&&i<to-1){T.append(p);T.append(el("div","sug"));p=el("p");continue}
@@ -1591,7 +1594,7 @@ render();
       const a=document.activeElement;const inView=a&&(a.tagName==="TEXTAREA"||a.tagName==="INPUT")&&$("view").contains(a);
       const sel=getSelection&&String(getSelection()).trim();
       if(inView){const val=a.value,id=a.id,y=scrollY;render();const n=id&&$(id);if(n){n.value=val;n.focus()}scrollTo(0,y)}
-      else if(!sel){const y=scrollY;if(cur().v==="unit"){/* evitar recargar el texto: solo refrescar barra */render();scrollTo(0,y)}else render()}},()=>toast("Se perdió la conexión. Recarga la página."))}
+      else if(!sel){if(cur().v==="unit"){keepPos(()=>render())}else render()}},()=>toast("Se perdió la conexión. Recarga la página."))}
   else{store=localStore();split();ready=true;render();applySeed()}})();
 })();
 </script>
