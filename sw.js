@@ -1,5 +1,5 @@
 /* על כן נקוה לך — funciona sin señal */
-const VER="1796049838";const SHELL="shell-"+VER,DATA="data-v1";
+const VER="1796052143";const SHELL="shell-"+VER,DATA="data-v1";
 self.addEventListener("install",e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(["./","index.html","manifest.json","icon-192.png","icon-512.png","files.json"])).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("shell-")&&k!==SHELL).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 function idbBlob(id){return new Promise((ok,ko)=>{const r=indexedDB.open("alken",1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore("docs");d.createObjectStore("blobs")};r.onsuccess=()=>{const q=r.result.transaction("blobs").objectStore("blobs").get(id);q.onsuccess=()=>ok(q.result);q.onerror=()=>ko(q.error)};r.onerror=()=>ko(r.error)})}
