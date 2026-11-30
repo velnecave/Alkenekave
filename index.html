@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1c3faa"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="על כן נקוה לך">
-<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796052464"</script><script src="shim.js"></script><script src="sync.js"></script>
+<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796055435"</script><script src="shim.js"></script><script src="sync.js"></script>
 <title>על כן נקוה לך</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Noto+Sans+Hebrew:wght@400;500;600&family=Noto+Rashi+Hebrew:wght@400;600&display=swap">
@@ -1276,7 +1276,9 @@ function sourceRow(id,u){const b=CAT[id];if(!b||!b.mine||(!b.link&&!b.pdf))retur
 
 /* ---------- reproductor fijo para seguir el texto ---------- */
 let AUDIO=null,pRate=LS("pinkas-rate")||1;
-async function loadAudio(){if(AUDIO)return AUDIO;try{const r=await fetch("data/audio.json"+(window.__STANDALONE&&navigator.onLine?"?t="+Date.now():""));AUDIO=r.ok?await r.json():{}}catch(e){AUDIO={}}return AUDIO}
+async function loadAudio(){if(AUDIO)return AUDIO;try{const r=await fetch("data/audio.json"+(window.__STANDALONE&&navigator.onLine?"?t="+Date.now():""));AUDIO=r.ok?await r.json():{}}catch(e){AUDIO={}}
+  [["t_Proverbs","Mishlei",31],["t_Ecclesiastes","Kohelet",12]].forEach(([b,n,k])=>{const A=AUDIO[b]=AUDIO[b]||{};for(let i=1;i<=k;i++){const L=A[i]=A[i]||[];L.push({src:"https://cdn.tanachstudy.com/archives/Ketuvim/"+n+"/recordings/mr-max-tawil-"+n.toLowerCase()+"-"+i+"-teamim.mp3",title:"קריאה בטעמים – Max Tawil (TanachStudy)"})}});
+  return AUDIO}
 function audioFor(id,u){const list=[];const a=AUDIO&&AUDIO[id]&&AUDIO[id][String(u)];if(a)a.forEach(x=>list.push({src:x.src,title:x.title}));
   media.filter(m=>m.mk==="audio"&&m.book===id&&String(m.unit)===String(u)&&m.seg==null).forEach(m=>list.push({src:"_blob/"+m.asset,title:m.name||"Grabación"}));return list}
 function drawPlayer(box,id,u){drawPlayerList(box,audioFor(id,u))}
@@ -1286,7 +1288,7 @@ function drawPlayerList(box,list){box.innerHTML="";if(!list.length){box.hidden=t
   if(list.length>1){const s=document.createElement("select");list.forEach((x,i)=>{const o=document.createElement("option");o.value=i;o.textContent=x.title;s.append(o)});s.onchange=()=>{const x=list[+s.value];au.src=x.src;au.playbackRate=pRate;au.play().catch(()=>{})};top.append(s)}else top.append(ttl);
   const sp=el("div","sp2");[0.75,1,1.25,1.5].forEach(r=>{const b=el("button",null,r+"×");b.type="button";b.setAttribute("aria-pressed",String(pRate===r));b.onclick=()=>{pRate=r;LS("pinkas-rate",r);au.playbackRate=r;[...sp.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b)))};sp.append(b)});
   const bk=el("button",null,"−10 s");bk.type="button";bk.onclick=()=>{au.currentTime=Math.max(0,au.currentTime-10)};sp.prepend(bk);
-  top.append(sp);au.src=list[0].src;au.addEventListener("loadedmetadata",()=>{au.playbackRate=pRate});pl.append(top,au);box.append(pl)}
+  top.append(sp);au.src=list[0].src;au.addEventListener("loadedmetadata",()=>{au.playbackRate=pRate});pl.append(top,au);au.addEventListener("error",()=>{if(pl.querySelector(".aerr"))return;pl.append(el("div","tiny aerr",/^https?:/.test(au.currentSrc||au.src)?"No se pudo cargar esta grabación (hace falta internet; se escucha directo de TanachStudy).":"No se pudo cargar esta grabación."))});au.addEventListener("loadedmetadata",()=>{const e=pl.querySelector(".aerr");if(e)e.remove()});box.append(pl)}
 
 /* ---------- convertir MP3 y otros audios en el dispositivo ---------- */
 var MUXER_URL="https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.1/build/mp4-muxer.js";
