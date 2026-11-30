@@ -1,0 +1,34 @@
+על כן נקוה לך — versión independiente (funciona sin señal)
+
+1) PUBLICARLA GRATIS (5 minutos)
+   Opción fácil: https://app.netlify.com/drop
+   - Crea una cuenta gratis (con tu correo o Google).
+   - Descomprime este .zip y ARRASTRA la carpeta completa a esa página.
+   - Te da un link (ej. https://tu-nombre.netlify.app). Puedes cambiarle el nombre en "Site settings".
+   Alternativa: Cloudflare Pages (pages.cloudflare.com) → "Upload assets" → arrastra la carpeta.
+
+2) INSTALARLA EN EL TELÉFONO
+   - iPhone (Safari): abre el link → botón Compartir → "Agregar a pantalla de inicio".
+   - Android (Chrome): abre el link → menú ⋮ → "Instalar app".
+   Queda como app, con su ícono.
+
+3) SIN SEÑAL
+   - Todo lo que abres se guarda solo para la próxima vez.
+   - En la pantalla principal, "Respaldo y ajustes" → "Descargar todos los libros para usar sin señal" (≈110 MB, una sola vez, mejor con Wi-Fi).
+   - Tus notas, progreso y grabaciones se guardan en el teléfono.
+
+4) PASAR LO QUE YA TIENES EN CLAUDE
+   - En la app dentro de Claude: pantalla principal → "Respaldo y ajustes" → "Guardar respaldo completo (.json)".
+   - En la app nueva: "Respaldo y ajustes" → "Cargar un respaldo" → elige ese archivo.
+
+5) «✦ PREGUNTAR» (opcional, solo para ti)
+   - Crea una clave en https://console.anthropic.com (se paga por uso, centavos por pregunta).
+   - En la app: "Respaldo y ajustes" → "Poner clave de Claude". Se guarda solo en tu aparato.
+
+6) SINCRONIZAR ENTRE VARIOS APARATOS (opcional, gratis)
+   a. Crea cuenta en https://supabase.com → "New project".
+   b. En el proyecto: SQL Editor → pega y ejecuta el contenido de supabase.sql (incluido).
+   c. Authentication → Providers → Email: desactiva "Confirm email" (más simple).
+   d. Project Settings → API: copia "Project URL" y la clave "anon public".
+   e. En la app: "Respaldo y ajustes" → "Sincronizar en la nube" → pega URL, clave, tu correo y una contraseña.
+   Haz lo mismo (mismo correo y contraseña) en cada aparato. Se sincroniza solo al conectarte.
