@@ -1297,7 +1297,7 @@ function pickFile(ctx){fileCtx=ctx;const fi=$("fileIn");fi.value="";fi.click()}
 $("bkIn").addEventListener("change",()=>{const f=$("bkIn").files[0];if(f)importBackup(f)});
 $("fileIn").addEventListener("change",()=>{const f=$("fileIn").files[0];if(f&&fileCtx)uploadFile(f,fileCtx)});
 async function uploadFile(f,ctx){
-  let [kind,type]=mediaKind(f);
+  let [kind,type]=mediaKind(f);if(window.__STANDALONE&&!kind&&type==="audio"){kind="audio";type=f.type||"audio/mpeg"}
   if(!kind&&type==="audio"){if(f.size>150*1024*1024){toast("El audio es muy largo para convertirlo aquí (más de 150 MB). Mándamelo por el chat y lo agrego.");return}
     const a=await getAssets();if(!a){toast("Subir archivos no está disponible en esta vista. Ábrelo con tu cuenta de Claude.");return}
     let res;try{toast("Convirtiendo "+f.name+"…");res=await audioToMp4Parts(f,(x,msg)=>{const t=$("toast");t.textContent=msg+(x>0&&x<1?" "+Math.round(x*100)+"%":"");t.hidden=false;clearTimeout(toast.t)})}
@@ -1309,7 +1309,7 @@ async function uploadFile(f,ctx){
       catch(e){toast("No se pudo subir "+nm+".");return}}
     toast(N>1?"Grabación guardada en "+N+" partes":"Grabación guardada");if(ctx.shiur)drawShiurMedia(ctx.shiur);return}
   if(!kind){toast(type==="audio"?"Ese audio no se puede guardar.":type==="mov"?"Los videos .mov no se pueden guardar. Expórtalo como .mp4.":type==="heic"?"Las fotos HEIC no se pueden guardar. Compártela como JPG.":"Ese tipo de archivo no se puede guardar. Sirven: .m4a, .mp4, .webm, JPG, PNG y PDF.");return}
-  if(f.size>20*1024*1024){toast("El archivo pesa más de 20 MB. Recórtalo o divídelo en partes.");return}
+  if(f.size>20*1024*1024&&!window.__STANDALONE){toast("El archivo pesa más de 20 MB. Recórtalo o divídelo en partes.");return}
   const a=await getAssets();if(!a){toast("Subir archivos no está disponible en esta vista. Ábrelo con tu cuenta de Claude.");return}
   toast("Subiendo "+f.name+"…");
   try{const r=await a.upload(f,{type});const d={id:newId("f"),kind:"media",asset:r.id,ctype:type,mk:kind,name:f.name,size:f.size,at:Date.now()};
