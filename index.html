@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1c3faa"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="על כן נקוה לך">
-<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796245434"</script><script src="shim.js"></script><script src="sync.js"></script>
+<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796246884"</script><script src="shim.js"></script><script src="sync.js"></script>
 <title>על כן נקוה לך</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Noto+Serif+Hebrew:wght@400;500;700&family=David+Libre:wght@400;500;700&family=Noto+Sans+Hebrew:wght@400;500;600&family=Noto+Rashi+Hebrew:wght@400;600&display=swap">
@@ -1263,7 +1263,7 @@ function gramEs(g){if(!g)return "";const P={V:"verbo",N:"sustantivo","N-proper":
   return g.split(" | ").map((part,i)=>{const a=part.split("-");if(/^\d[mfc][sp]$/.test(part)&&i>0)return "sufijo "+pgn(part);if(a[0]==="Prep"&&a[1]&&a.length===2)return "prep. "+a[1];if(a[0]==="Conj"&&a[1]==="w")return "conj. ו";
     const out=[];let k=0;if(a[0]==="N"&&a[1]==="proper"){out.push(P["N-proper"]);k=2}else{out.push(P[a[0]]||a[0]);k=1}for(;k<a.length;k++){const x=a[k];out.push(T[x]||pgn(x)||x)}return out.join(" ")}).join(" + ")}
 async function glLookup(c,w){const k=wCons(w);if(!k)return null;
-  if(/^t_/.test(c.book)){const B=await glLoad(c.book);const L=B&&B[String(c.unit)]&&B[String(c.unit)][String(c.seg+1)];if(L){let e=L.find(x=>x[0]===k);if(!e){e=L.find(x=>x[0].replace(/[וי]/g,"")===k.replace(/[וי]/g,""))}if(e&&e[1]&&e[1]!=="-")return {g:e[1],gram:gramEs(e[2]),src:"t"};if(e&&e[1]==="-")return {g:"(marca de objeto directo; no se traduce)",gram:gramEs(e[2]),src:"t"}}}
+  if(false&&/^t_/.test(c.book)){const B=await glLoad(c.book);const L=B&&B[String(c.unit)]&&B[String(c.unit)][String(c.seg+1)];if(L){let e=L.find(x=>x[0]===k);if(!e){e=L.find(x=>x[0].replace(/[וי]/g,"")===k.replace(/[וי]/g,""))}if(e&&e[1]&&e[1]!=="-")return {g:e[1],gram:gramEs(e[2]),src:"t"};if(e&&e[1]==="-")return {g:"(marca de objeto directo; no se traduce)",gram:gramEs(e[2]),src:"t"}}}
   const D=await glLoad("dict");if(!D)return null;if(D[k])return {g:D[k],src:"d"};
   for(let i=1;i<=3&&i<k.length-1;i++){const p=k.slice(0,i),b=k.slice(i);if(![...p].every(ch=>PREG[ch]))break;const hit=D[b]||(p.endsWith("ה")?null:D["ה"+b]);if(hit)return {g:[...p].map(ch=>PREG[ch]).join(" + ")+" + "+hit,src:"d"}}
   return null}
@@ -1281,7 +1281,7 @@ async function showWB(W,c){hideWB();const b=el("div","wbub");b.id="wbub";b.datas
   ln.onclick=ev=>{ev.stopPropagation();hideWB();const sp=document.querySelector('#reader .seg[data-seg="'+c.seg+'"]');if(sp){sp.classList.add("on");showPill("",c.seg,sp)}};
   const mine=(typeof words!=="undefined"?words:[]).find(d=>d&&d.word&&wNorm(d.word)===k&&d.meaning);if(mine){mean=mine.meaning;m.textContent=mean;m.append(el("div","tiny","(de tus palabras)"));return}
   const cached=LS(kc);if(cached){mean=cached;m.textContent=cached;return}
-  const gl=await glLookup(c,w);if(gl&&document.body.contains(b)){mean=gl.g;m.textContent=gl.g;if(gl.gram)m.append(el("div","tiny",gl.gram));m.append(el("div","tiny",gl.src==="t"?"(traducción de esta palabra en este pasuk · Global Bible Tools)":"(diccionario: puede no ser el sentido exacto aquí)"));
+  const gl=await glLookup(c,w);if(gl&&document.body.contains(b)){mean=gl.g;m.textContent=gl.g;if(gl.gram)m.append(el("div","tiny",gl.gram));m.append(el("div","tiny",gl.src==="t"?"(traducción de esta palabra en este pasuk)":"(diccionario: puede no ser el sentido exacto aquí)"));
     const f2=await getSample();if(f2&&gl.src==="d"){const ab=el("button",null,"✦ En esta frase");ab.type="button";ab.onclick=async ev=>{ev.stopPropagation();ab.disabled=true;try{const r=await f2("Eres un diccionario. Frase: «"+c.ctx+"». Palabra: «"+w+"». Responde SOLO en español, máximo 14 palabras: qué significa aquí.",{modelTier:"quick",cache:true});mean=(r.text||"").trim();m.textContent=mean;LS(kc,mean)}catch(e){ab.textContent="no disponible"}};row.prepend(ab)}return}
   const g=LS(kg);const f=await getSample();
   if(!f){if(g){mean=g;m.textContent=g;m.append(el("div","tiny","(como la buscaste en otro lugar)"))}else{m.textContent=window.__STANDALONE?"Para ver el significado al instante, pon tu clave de Claude en «Respaldo y ajustes», o usa la versión dentro de Claude.":"No pude usar la IA aquí."}return}
