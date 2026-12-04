@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1c3faa"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="על כן נקוה לך">
-<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796398501"</script><script src="shim.js"></script><script src="sync.js"></script>
+<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796398549"</script><script src="shim.js"></script><script src="sync.js"></script>
 <title>על כן נקוה לך</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Noto+Serif+Hebrew:wght@400;500;700&family=David+Libre:wght@400;500;700&family=Noto+Sans+Hebrew:wght@400;500;600&family=Noto+Rashi+Hebrew:wght@400;600&display=swap">
@@ -958,7 +958,7 @@ function mmgComm(id,u,U){if(!MMG||!MMG.length)return null;const out=[];
   else if(id.startsWith("g_")){MMG.filter(x=>x[2].split("|")[1]===id&&+x[2].split("|")[2]===+u).forEach(x=>{const [,,,ga,gs]=x[2].split("|");const sg=(+ga?U.b:0)+(+gs)-1;if(sg>=U.t.length)return;out.push([sg,()=>{const box=el("div","xb md");const hd=el("div","xh");hd.append(el("b",null,"גרסת מנורת המאור · "+((CAT.u_menorat.titles||[])[x[0]-1]||"").replace(/^[א-ת]{1,2}; /,"")+" · פסקה "+heNum(x[1])));const g=el("button","xgo","Ir ahí ›");g.type="button";g.dir="ltr";g.onclick=e=>{e.stopPropagation();go({v:"unit",book:"u_menorat",unit:x[0],seg:x[1]-1})};hd.append(g);box.append(hd,mmgDiff(x[3]));return box}])})}
   if(!out.length)return null;out.sort((a,b)=>a[0]-b[0]);out.unshift([out[0][0],()=>{const d=el("div","tiny","Cuando מנורת המאור dice «גרסינן» o «גרסי׳» está copiando la גמרא con su propia גרסה. Aquí comparé palabra por palabra lo que él trae con nuestra גמרא (Vilna). Verde subrayado: lo que trae él y no está en nuestra גמרא. Rojo tachado: lo que tiene nuestra גמרא y él no trae. Muchas diferencias son resumen o cambio de orden; otras son גרסאות de verdad.");d.dir="ltr";d.style.textAlign="left";return d}]);return ["גרסת מנורת המאור",out]}
 
-const YTC=[{list:"PLG89uRsw_kIpJbYanse6rBZd3eRll8kyH",first:"s4-CQ7EpFhg",name:"Mi curso en YouTube"},{list:"PLIhljbthDqaq0wj5ZtuYtxuPdqAH81KXF",first:"mbYnPSi-wB4",name:"דקדוק · Dikduk"}];
+const YTC=[{list:"PLG89uRsw_kIpJbYanse6rBZd3eRll8kyH",first:"s4-CQ7EpFhg",name:"Mi curso en YouTube"},{list:"PLIhljbthDqaq0wj5ZtuYtxuPdqAH81KXF",first:"mbYnPSi-wB4",name:"דקדוק · Dikduk"},{list:"PL4wOs4Ptfsd1UjJ7sTkuczc-ynSHloqZJ",first:"9w2hXHHaNmE",name:"Curso de YouTube 3"}];
 function ytcAll(){const mine=docs.filter(d=>d.kind==="ytcourse");const out=YTC.map(c=>Object.assign({},c,mine.find(d=>d.list===c.list)||{}));mine.forEach(d=>{if(!out.some(x=>x.list===d.list))out.push(d)});return out}
 function ytcDoc(c){let d=docs.find(x=>x.kind==="ytcourse"&&x.list===c.list);if(!d){d={id:"ytc_"+c.list.replace(/[^A-Za-z0-9_-]/g,""),kind:"ytcourse",list:c.list,first:c.first||"",name:c.name,done:{},pos:{},titles:{},notes:{},idx:0,ids:[]};docs.push(d)}["done","pos","titles","notes"].forEach(k=>{if(!d[k])d[k]={}});return d}
 function ytcCard(v){const L=ytcAll();const box=el("div","ytcbox");box.append(el("div","sec","▶ Mis cursos en YouTube"));
