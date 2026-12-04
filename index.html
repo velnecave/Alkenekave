@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1c3faa"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="על כן נקוה לך">
-<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796399484"</script><script src="shim.js"></script><script src="sync.js"></script>
+<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796402794"</script><script src="shim.js"></script><script src="sync.js"></script>
 <title>על כן נקוה לך</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Noto+Serif+Hebrew:wght@400;500;700&family=David+Libre:wght@400;500;700&family=Noto+Sans+Hebrew:wght@400;500;600&family=Noto+Rashi+Hebrew:wght@400;600&display=swap">
@@ -673,7 +673,7 @@ function row(nm,sub,right,onclick){const r=el("li","r");r.tabIndex=0;r.setAttrib
 function pctEl(p,txt){const w=el("div","pc"+(p>0?" on":""));w.append(el("div",null,txt||fmtPct(p)));if(p>0){const m=el("div","mb"),i=el("i");i.style.width=Math.max(2,p*100)+"%";m.append(i);w.append(m)}return w}
 const cnt=t=>el("div","pc",t);
 
-function render(){const s=cur(),v=$("view");v.innerHTML="";hidePill();
+function render(){{const w=$("view").querySelector(".ytcw");if(w&&cur().v==="ytcourse"&&w.dataset.list===cur().list&&!window.__ytcForce)return}const s=cur(),v=$("view");v.innerHTML="";hidePill();
   const parent=st().length>1?st()[st().length-2]:null;
   $("back").hidden=!parent;if(parent){const pl=label(parent);$("back").textContent=s.v==="unit"?(CAT[s.book]?CATS.find(c=>c.id===catOf(s.book)).he+" - "+CAT[s.book].he:pl):pl.split(" - ").pop()}
   $("homeBtn").hidden=s.v==="home";$("listBtn").hidden=s.v!=="unit";
@@ -964,29 +964,30 @@ function ytcDoc(c){let d=docs.find(x=>x.kind==="ytcourse"&&x.list===c.list);if(!
 function ytcCard(v){const L=ytcAll();const box=el("div","ytcbox");box.append(el("div","sec","▶ Mis cursos en YouTube"));
   L.forEach(c=>{const d=docs.find(x=>x.kind==="ytcourse"&&x.list===c.list)||c;const n=Object.keys(d.done||{}).length,tot=(d.ids||[]).length;const b=el("button","cmpbig");b.type="button";b.append(el("b",null,c.name||"Curso"),el("span",null,(tot?n+" de "+tot+" clases terminadas":"Toca para empezar")+(d.titles&&d.ids&&d.ids[d.idx||0]&&d.titles[d.ids[d.idx||0]]?" · seguir con: "+d.titles[d.ids[d.idx||0]]:"")));b.onclick=()=>go({v:"ytcourse",list:c.list});box.append(b)});
   const ad=el("button","xgo","+ Agregar otro curso (lista de YouTube)");ad.type="button";ad.dir="ltr";ad.onclick=async()=>{const url=prompt("Pega el link de la lista de YouTube:");if(!url)return;const p=ytParse(url);if(!p||!p.list){toast("Ese link no es de una lista de reproducción.");return}const nm=prompt("¿Qué nombre le pongo?","")||"Curso de YouTube";const d=ytcDoc({list:p.list,first:p.v||"",name:nm});d.name=nm;await save(d);render()};box.append(ad);v.append(box)}
+function ytcSave(d){window.__ytcQuiet=Date.now()+4000;return save(d)}
 function vYtc(v,s){const c=ytcAll().find(x=>x.list===s.list)||{list:s.list,name:"Curso"};const d=ytcDoc(c);$("title").textContent="▶ "+(d.name||c.name);
-  let sv=null;const saveSoon=()=>{clearTimeout(sv);sv=setTimeout(()=>save(d),1200)};
-  const wrap=el("div","ytcw");v.append(wrap);const pbox=el("div","ytf");const host=el("div");host.style.cssText="width:100%;height:100%";pbox.append(host);wrap.append(pbox);
-  const ttl=el("h3","ytct","");wrap.append(ttl);const rn=el("button","xgo","✎ Cambiar el nombre del curso");rn.type="button";rn.dir="ltr";rn.onclick=()=>{const n=prompt("Nombre del curso:",d.name||"");if(n){d.name=n;save(d);$("title").textContent="▶ "+n}};wrap.append(rn);const row=el("div","asy");wrap.append(row);
+  let sv=null;const saveSoon=()=>{clearTimeout(sv);sv=setTimeout(()=>ytcSave(d),1200)};
+  const wrap=el("div","ytcw");wrap.dataset.list=s.list;v.append(wrap);const pbox=el("div","ytf");const host=el("div");host.style.cssText="width:100%;height:100%";pbox.append(host);wrap.append(pbox);
+  const ttl=el("h3","ytct","");wrap.append(ttl);const rn=el("button","xgo","✎ Cambiar el nombre del curso");rn.type="button";rn.dir="ltr";rn.onclick=()=>{const n=prompt("Nombre del curso:",d.name||"");if(n){d.name=n;ytcSave(d);$("title").textContent="▶ "+n}};wrap.append(rn);const row=el("div","asy");wrap.append(row);
   const pv=el("button",null,"‹ Anterior");pv.type="button";const dn=el("button",null,"");dn.type="button";const nx=el("button",null,"Siguiente ›");nx.type="button";const prog=el("span","tiny","");row.append(pv,dn,nx,prog);
   const nl=el("div","sec","Mis apuntes de esta clase");const ta=document.createElement("textarea");ta.className="ytcn";ta.dir="auto";ta.placeholder="Escribe aquí lo que vas aprendiendo… se guarda solo.";wrap.append(nl,ta);
-  const tm=el("button","xgo","⏱ Poner el minuto actual");tm.type="button";tm.dir="ltr";wrap.append(tm);
+  const oy=el("a","xgo","Abrir esta clase en YouTube ↗");oy.target="_blank";oy.rel="noopener";oy.dir="ltr";row.append(oy);const tm=el("button","xgo","⏱ Poner el minuto actual");tm.type="button";tm.dir="ltr";wrap.append(tm);
   const lsec=el("div","sec","Clases");const ul=el("div","ytcl");wrap.append(lsec,ul);
   let player=null,ready=false,fbf=null;const vid=()=>(d.ids&&d.ids[d.idx||0])||d.first||"k"+(d.idx||0);
   const fmt=t=>{t=Math.floor(t||0);return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
-  const paint=()=>{const k=vid();ttl.textContent=(d.titles[k]||("Clase "+((d.idx||0)+1)));ta.value=d.notes[k]||"";dn.textContent=d.done[k]?"✓ Terminada":"Marcar como terminada";dn.setAttribute("aria-pressed",String(!!d.done[k]));
+  const paint=()=>{const k=vid();oy.href="https://www.youtube.com/watch?v="+((d.ids&&d.ids[d.idx||0])||d.first||"")+"&list="+d.list;ttl.textContent=(d.titles[k]||("Clase "+((d.idx||0)+1)));ta.value=d.notes[k]||"";dn.textContent=d.done[k]?"✓ Terminada":"Marcar como terminada";dn.setAttribute("aria-pressed",String(!!d.done[k]));
     const tot=(d.ids||[]).length;prog.textContent=(tot?Object.keys(d.done).length+" de "+tot+" terminadas":"");ul.innerHTML="";
     (d.ids||[]).forEach((id,i)=>{const b=el("button","ytci"+(i===(d.idx||0)?" on":""),(d.done[id]?"✓ ":"")+(i+1)+". "+(d.titles[id]||"Clase "+(i+1))+(d.notes[id]?" · 📝":""));b.type="button";b.dir="auto";b.onclick=()=>goIdx(i);ul.append(b)})};
   const goIdx=i=>{if(i<0||(d.ids.length&&i>=d.ids.length))return;d.idx=i;saveSoon();paint();if(ready){const k=vid();player.loadPlaylist({list:d.list,listType:"playlist",index:i,startSeconds:d.pos[k]||0})}else if(fbf){fbf.src="https://www.youtube.com/embed/videoseries?list="+d.list+"&index="+i+"&rel=0&playsinline=1"}};
   pv.onclick=()=>goIdx((d.idx||0)-1);nx.onclick=()=>goIdx((d.idx||0)+1);
-  dn.onclick=()=>{const k=vid();if(d.done[k])delete d.done[k];else d.done[k]=Date.now();save(d);paint()};
+  dn.onclick=()=>{const k=vid();if(d.done[k])delete d.done[k];else d.done[k]=Date.now();ytcSave(d);paint()};
   ta.oninput=()=>{const k=vid();if(ta.value.trim())d.notes[k]=ta.value;else delete d.notes[k];saveSoon()};
   tm.onclick=()=>{if(!ready)return;const t="["+fmt(player.getCurrentTime())+"] ";const p=ta.selectionStart||ta.value.length;ta.value=ta.value.slice(0,p)+(p&&ta.value[p-1]!=="\n"?"\n":"")+t+ta.value.slice(p);ta.focus();ta.oninput()};
   paint();
   ytApi().then(Y=>{player=new Y.Player(host,{host:"https://www.youtube.com",width:"100%",height:"100%",videoId:(d.ids&&d.ids[d.idx||0])||(!(d.idx)?d.first:undefined)||undefined,playerVars:{origin:location.origin,listType:"playlist",list:d.list,index:d.idx||0,playsinline:1,rel:0,start:Math.floor(d.pos[vid()]||0)},
-    events:{onError:e=>{if(!ready||[2,5,100,101,150,153].includes(e.data)){try{player.destroy()}catch(x){}ready=false;const f=document.createElement("iframe");f.src="https://www.youtube.com/embed/"+((d.ids&&d.ids[d.idx||0])||d.first||"videoseries")+"?list="+d.list+"&index="+(d.idx||0)+"&rel=0&playsinline=1";f.referrerPolicy="strict-origin-when-cross-origin";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.style.cssText="width:100%;height:100%;border:0";pbox.innerHTML="";pbox.append(f);fbf=f}},onReady:()=>{ready=true;const ids=player.getPlaylist&&player.getPlaylist();if(ids&&ids.length){d.ids=ids;saveSoon()}paint()},
+    events:{onError:e=>{if(!ready||[2,5,100,101,150,153].includes(e.data)){try{player.destroy()}catch(x){}ready=false;const f=document.createElement("iframe");f.src="https://www.youtube.com/embed/"+((d.ids&&d.ids[d.idx||0])||d.first||"videoseries")+"?list="+d.list+"&index="+(d.idx||0)+"&rel=0&playsinline=1";f.referrerPolicy="strict-origin-when-cross-origin";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.style.cssText="width:100%;height:100%;border:0";pbox.innerHTML="";pbox.append(f);fbf=f;if([101,150,153].includes(e.data))toast("Este video no deja verse dentro de la app: tócalo en «Abrir esta clase en YouTube»")}},onReady:()=>{ready=true;const ids=player.getPlaylist&&player.getPlaylist();if(ids&&ids.length){d.ids=ids;saveSoon()}paint()},
       onStateChange:e=>{const ids=player.getPlaylist&&player.getPlaylist();if(ids&&ids.length&&ids.join()!==(d.ids||[]).join()){d.ids=ids}const i=player.getPlaylistIndex?player.getPlaylistIndex():-1;if(i>=0&&i!==d.idx){d.idx=i}const vd=player.getVideoData&&player.getVideoData();if(vd&&vd.video_id&&vd.title&&d.titles[vd.video_id]!==vd.title){d.titles[vd.video_id]=vd.title}if(e.data===0){d.done[vid()]=d.done[vid()]||Date.now()}saveSoon();paint()}}});
-    const iv=setInterval(()=>{if(!wrap.isConnected){clearInterval(iv);try{d.pos[vid()]=player.getCurrentTime();save(d);player.destroy()}catch(e){}return}if(ready&&player.getPlayerState()===1){d.pos[vid()]=player.getCurrentTime();saveSoon()}},10000)})
+    const iv=setInterval(()=>{if(!wrap.isConnected){clearInterval(iv);try{d.pos[vid()]=player.getCurrentTime();ytcSave(d);player.destroy()}catch(e){}return}if(ready&&player.getPlayerState()===1){d.pos[vid()]=player.getCurrentTime();saveSoon()}},10000)})
   .catch(()=>{const f=document.createElement("iframe");f.referrerPolicy="strict-origin-when-cross-origin";f.src="https://www.youtube.com/embed/"+(d.first||"videoseries")+"?list="+d.list+"&index="+((d.idx||0)+1)+"&rel=0&playsinline=1";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.style.cssText="width:100%;height:100%;border:0";host.replaceWith(f);fbf=f;
     if(!(d.ids||[]).length){ul.append(el("div","tiny","Sin conexión con YouTube no puedo leer la lista; tus apuntes van por número de clase. Usa ‹ › para cambiar de clase."))}})}
 function vCmp(v,s){$("title").textContent="⚖ פסקים";const box=el("div","cmpwrap");v.append(box);box.append(el("div","tiny","Cargando…"));
@@ -1563,7 +1564,7 @@ const YTB={t_Genesis:[{list:"PLnSnZSVXXiY9ChRz6-EQWJqJuLbrC2cMw",name:"Bereshit 
 
 function ytFloat(d,inner,onClose){const w=el("div","ytfloat");const bar=el("div","ytbar");const mn=el("button",null,"▁");mn.type="button";mn.title="Achicar / agrandar";mn.onclick=e=>{e.stopPropagation();w.classList.toggle("min");mn.textContent=w.classList.contains("min")?"▢":"▁"};
   const cl=el("button",null,"✕");cl.type="button";cl.title="Cerrar el video";cl.onclick=e=>{e.stopPropagation();onClose();d.open=false;[...d.children].forEach(x=>{if(x.tagName!=="SUMMARY")x.remove()});d.dataset.y=""};
-  bar.append(el("span",null,"▶ video"),mn,cl);w.append(bar,inner);return w}
+  const yl=el("button",null,"↗");yl.type="button";yl.title="Abrir en YouTube";yl.onclick=e=>{e.stopPropagation();const f=w.querySelector("iframe");let u="https://www.youtube.com";try{const m=(f&&f.src||"").match(/list=([\w-]+)/);const v=(f&&f.src||"").match(/embed\/([\w-]{11})/);u="https://www.youtube.com/"+(v?"watch?v="+v[1]+(m?"&list="+m[1]:""):(m?"playlist?list="+m[1]:""))}catch(x){}open(u,"_blank","noopener")};bar.append(el("span",null,"▶ video"),mn,yl,cl);w.append(bar,inner);return w}
 let ytApiP=null;function ytApi(){if(!ytApiP)ytApiP=new Promise((res,rej)=>{if(window.YT&&YT.Player)return res(YT);const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();res(YT)};const sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";sc.onerror=()=>rej(new Error("yt"));document.head.append(sc);setTimeout(()=>rej(new Error("timeout")),12000)});return ytApiP}
 function vlen(t){return Math.max(1,String(t||"").replace(/[֑-ׇ]/g,"").length)}
 async function ytSync(d,m,id,u){const B=await loadBook(id);const pars=PRS.map((r,i)=>[r,i]).filter(([r])=>r[1]===id&&u>=r[2][0]&&u<=r[3][0]);if(!pars.length)return false;
