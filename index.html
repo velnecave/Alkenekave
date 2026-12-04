@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1c3faa"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="על כן נקוה לך">
-<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796414423"</script><script src="shim.js"></script><script src="sync.js"></script>
+<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796415171"</script><script src="shim.js"></script><script src="sync.js"></script>
 <title>על כן נקוה לך</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Noto+Serif+Hebrew:wght@400;500;700&family=David+Libre:wght@400;500;700&family=Noto+Sans+Hebrew:wght@400;500;600&family=Noto+Rashi+Hebrew:wght@400;600&display=swap">
@@ -62,6 +62,7 @@ mark.dhm{background:rgba(255,196,0,.32);color:inherit;border-radius:3px;box-shad
 .trn{margin:0 0 10px}.trn .tre,.trn .trg{text-align:left;font-family:Georgia,serif;font-size:calc(var(--fs) * .78);line-height:1.5;margin:2px 0}.trn .trg{opacity:.75;font-style:italic}.wbe{margin-top:4px;opacity:.8;font-style:italic}
 .ytfloat{position:fixed;right:10px;bottom:74px;width:min(300px,62vw);z-index:70;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.35)}.ytfloat .ytf{width:100%;aspect-ratio:16/9;border:0;display:block;margin:0}.ytfloat iframe{width:100%;height:100%;border:0;display:block}.ytfloat.min{width:150px}.ytbar{display:flex;align-items:center;gap:6px;padding:3px 6px;background:#111;color:#fff;font-size:12px;direction:ltr}.ytbar span{flex:1;opacity:.8}.ytbar button{background:#333;color:#fff;border:0;border-radius:6px;padding:2px 9px;font-size:14px;cursor:pointer}
 .ytcbox{margin:10px 0 4px}.ytcw .ytf{width:100%;max-width:900px;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.ytct{margin:10px 0 4px}.ytcn{width:100%;min-height:160px;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;box-sizing:border-box}.ytcl{display:flex;flex-direction:column;gap:4px;margin-bottom:30px}.ytci{text-align:start;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg);color:inherit;cursor:pointer}.ytci.on{border-color:var(--blue);font-weight:600}
+.retbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;direction:ltr;background:var(--bar);border:1px solid var(--line,#ddd);border-radius:10px;padding:8px 12px;margin:10px 0}.retbar .btn{font-weight:600}
 .mbx{border:1px solid var(--line);border-radius:10px;padding:8px;margin:0 0 10px}.mbh{font-size:14px;margin-bottom:4px}.mbk{display:inline-block;font-size:11px;background:var(--line);border-radius:6px;padding:0 6px;margin-inline-end:6px}
 .gdf{font-family:var(--text);font-size:calc(var(--fs) * .9);line-height:1.9;direction:rtl;text-align:right;margin-top:6px;padding:8px;border-radius:8px;background:var(--bar)}.gdf del{color:#c0392b;text-decoration:line-through;opacity:.8}.gdf ins{color:#1e8449;text-decoration:none;border-bottom:2px solid #1e8449}
 .bks{margin:10px 0 14px}.bkc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;direction:rtl}.bkc .chip.on{border-color:var(--blue);color:var(--blue);background:var(--bar)}.bkh{display:block;font-size:14px;margin:6px 0}.bkr{display:flex;flex-direction:column;gap:8px}.bkit{text-align:right;direction:rtl;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);cursor:pointer;font:inherit}.bkt{font-weight:600;color:var(--blue);font-size:14px}.bkx{font-family:var(--text);font-size:16px;line-height:1.6;margin-top:3px}
@@ -651,7 +652,8 @@ async function loadBook(id){if(cache[id])return cache[id];
 if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{const m=e.data||{};if(m.t!=="txt")return;const id=(m.p.match(/texts\/([^/?]+)\.txt/)||[])[1];if(!id)return;delete cache[id];if(id.startsWith("h_SA_"))delete cache["by_"+id.slice(5)];const c=cur();if(c.v==="unit"&&(c.book===id||c.book==="by_"+id.slice(5)))keepPos(()=>render())});
 
 /* ---------- navegación y pestañas ---------- */
-function go(s){st().push(s);persist();render();scrollTo(0,0)}
+function topSeg(){const rd=$("reader");if(!rd)return null;const hb=document.querySelector(".top");const top=(hb?hb.getBoundingClientRect().bottom:48)+8;const sg=[...rd.querySelectorAll(".seg[data-seg]")].find(x=>x.getBoundingClientRect().bottom>top);return sg?+sg.dataset.seg:null}
+function go(s){const c=cur();if(c&&c.v==="unit"&&s.v==="unit"){const k=topSeg();if(k!=null)c.seg=k;s.from=1}st().push(s);persist();render();scrollTo(0,0)}
 function replaceTop(s){st()[st().length-1]=s;persist();render();scrollTo(0,0)}
 function back(){if(st().length>1)st().pop();persist();render();scrollTo(0,0)}
 $("back").onclick=back;$("homeBtn").onclick=()=>{tabs[active].stack=[{v:"home"}];persist();render();scrollTo(0,0)};
@@ -676,7 +678,7 @@ const cnt=t=>el("div","pc",t);
 
 function render(){{const w=$("view").querySelector(".ytcw");if(w&&cur().v==="ytcourse"&&w.dataset.list===cur().list&&!window.__ytcForce)return}const s=cur(),v=$("view");v.innerHTML="";hidePill();
   const parent=st().length>1?st()[st().length-2]:null;
-  $("back").hidden=!parent;if(parent){const pl=label(parent);$("back").textContent=s.v==="unit"?(CAT[s.book]?CATS.find(c=>c.id===catOf(s.book)).he+" - "+CAT[s.book].he:pl):pl.split(" - ").pop()}
+  $("back").hidden=!parent;if(parent&&s.v==="unit"&&s.from&&parent.v==="unit"&&CAT[parent.book]){const lb=CAT[parent.book].he+" "+unitName(parent.book,parent.unit);$("back").textContent="Volver: "+lb;const rb=el("div","retbar");const b=el("button","btn","↩ Volver a "+lb);b.type="button";b.onclick=back;rb.append(el("span","tiny","Viniste desde la cita. Aquí puedes estudiarlo con sus comentaristas."),b);v.append(rb)}else if(parent){const pl=label(parent);$("back").textContent=s.v==="unit"?(CAT[s.book]?CATS.find(c=>c.id===catOf(s.book)).he+" - "+CAT[s.book].he:pl):pl.split(" - ").pop()}
   $("homeBtn").hidden=s.v==="home";$("listBtn").hidden=s.v!=="unit";
   ({home:vHome,cat:vCat,book:vBook,unit:vUnit,daily:vDaily,shiurim:vShiurim,notes:vNotes,words:vWords,recs:vRecs,siddur:vSiddur,cmp:vCmp,rcmp:vRcmp,ytcourse:vYtc,studied:vStudied,activity:vActivity,chain:vChain,topics:vTopics,topic:vTopic,lesson:vLesson})[s.v](v,s);
   drawTabs()}
@@ -1205,7 +1207,7 @@ function refChip(r){const p=r.split("|");let bk,c,h,lab,ext=false,url="";
     loadBook(rb).then(U=>{const un=U&&U[String(rd)];if(!un){tx.textContent="(no encontré el texto)";return}const i=(+ra?un.b:0)+(+rs)-1;tx.textContent=un.t[i]||"(no encontré el texto)";g.onclick=e=>{e.stopPropagation();go({v:"unit",book:rb,unit:+rd,seg:i})};const cp=el("button","xgo","⚖ Comparar ›");cp.type="button";cp.dir="ltr";cp.onclick=e=>{e.stopPropagation();go({v:"rcmp",book:rb,unit:+rd,seg:i})};hd.append(cp)}).catch(()=>{tx.textContent="(no se pudo cargar)"});hd.append(g);return box}
   else{[bk,c,h]=p;if(bk==="OC"||(SAN[bk]&&CAT["h_SA_"+bk])){lab="שו״ע "+(bk==="OC"?"או״ח":SAN[bk])+" "+heNum(+c)+":"+heNum(+h);bk="h_SA_"+bk}
     else if(SAN[bk]){ext=true;lab="שו״ע "+SAN[bk]+" "+heNum(+c)+":"+heNum(+h);url="https://www.sefaria.org/Shulchan_Arukh,_"+SAU[bk]+"."+c+"."+h}
-    else if(CAT[bk])lab="רמב״ם · "+CAT[bk].he+" "+heNum(+c)+":"+heNum(+h);else return null}
+    else if(CAT[bk])lab=(bk.startsWith("m_")?"משנה · ":bk.startsWith("tos_")?"תוספתא · ":bk.startsWith("y_")?"ירושלמי · ":bk.startsWith("r_")?"רמב״ם · ":"")+CAT[bk].he.replace(/^(משנה|תוספתא|ירושלמי) /,"")+" "+heNum(+c)+":"+heNum(+h);else return null}
   const box=el("div","xb"+(p[0]==="T"?" tn":bk.startsWith("r_")?" rm":""));const hd=el("div","xh");hd.append(el("b",null,lab));
   const go_=el("button","xgo",ext?"Abrir en Sefaria ↗":"Ir ahí ›");go_.type="button";go_.dir="ltr";go_.onclick=e=>{e.stopPropagation();if(ext)window.open(url,"_blank","noopener");else go({v:"unit",book:bk,unit:+c,seg:+h-1})};hd.append(go_);box.append(hd);
   if(!ext){const tx=el("div","xtx","…");box.append(tx);loadBook(bk).then(U=>{const x=U&&U[String(c)]&&U[String(c)].t[+h-1];tx.textContent=x||"(no encontré el texto)"}).catch(()=>{tx.textContent="(no se pudo cargar)"})}
