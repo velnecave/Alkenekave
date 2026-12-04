@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1c3faa"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="על כן נקוה לך">
-<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796394373"</script><script src="shim.js"></script><script src="sync.js"></script>
+<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796394795"</script><script src="shim.js"></script><script src="sync.js"></script>
 <title>על כן נקוה לך</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Noto+Serif+Hebrew:wght@400;500;700&family=David+Libre:wght@400;500;700&family=Noto+Sans+Hebrew:wght@400;500;600&family=Noto+Rashi+Hebrew:wght@400;600&display=swap">
@@ -1524,9 +1524,42 @@ function audioFor(id,u){const list=[];const a=AUDIO&&AUDIO[id]&&AUDIO[id][String
   media.filter(m=>m.mk==="audio"&&m.book===id&&String(m.unit)===String(u)&&m.seg==null).forEach(m=>list.push({src:"_blob/"+m.asset,title:m.name||"Grabación"}));return list}
 function drawPlayer(box,id,u){drawPlayerList(box,audioFor(id,u));const au=box.querySelector("audio"),pl=box.querySelector(".player");if(au&&pl&&!/^[hk]_|^by_/.test(id))audioSync(pl,au,id,u);drawYT(box,id,u)}
 function ytParse(url){url=(url||"").trim();let m=url.match(/[?&]list=([\w-]+)/);const list=m&&m[1];m=url.match(/(?:youtu\.be\/|v=|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})/);const v=m&&m[1];if(!v&&!list&&/^[\w-]{11}$/.test(url))return {v:url};return v||list?{v,list}:null}
-const YTB={t_Genesis:[{list:"PLnSnZSVXXiY9ChRz6-EQWJqJuLbrC2cMw",name:"Bereshit en estilo turco (Turkish Jewish Heritage) · lista completa"}]};
+const YTB={t_Genesis:[{list:"PLnSnZSVXXiY9ChRz6-EQWJqJuLbrC2cMw",name:"Bereshit en estilo turco (Turkish Jewish Heritage) · sigue la lectura",sync:1,off:0}]};
+
+let ytApiP=null;function ytApi(){if(!ytApiP)ytApiP=new Promise((res,rej)=>{if(window.YT&&YT.Player)return res(YT);const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();res(YT)};const sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";sc.onerror=()=>rej(new Error("yt"));document.head.append(sc);setTimeout(()=>rej(new Error("timeout")),12000)});return ytApiP}
+function vlen(t){return Math.max(1,String(t||"").replace(/[֑-ׇ]/g,"").length)}
+async function ytSync(d,m,id,u){const B=await loadBook(id);const pars=PRS.map((r,i)=>[r,i]).filter(([r])=>r[1]===id&&u>=r[2][0]&&u<=r[3][0]);if(!pars.length)return false;
+  const pk="pinkas-ytpar|"+id+"|"+u;let pi=LS(pk);if(pi==null||!pars.some(x=>x[1]===pi))pi=(pars.find(([r])=>r[2][0]===u&&r[2][1]===1)||pars[pars.length-1])[1];
+  const bookPars=PRS.map((r,i)=>[r,i]).filter(([r])=>r[1]===id);
+  const holder=el("div","ytf");d.append(holder);const ctl=el("div","asy");d.append(ctl);const host=el("div");host.style.cssText="width:100%;height:100%";holder.append(host);
+  const geo=pi=>{const r=PRS[pi];let tot=0,off=null,before=0;for(let c=r[2][0];c<=r[3][0];c++){const T=(B[String(c)]||{t:[]}).t;T.forEach((t,vi)=>{const v=vi+1;const inR=(c>r[2][0]||v>=r[2][1])&&(c<r[3][0]||v<=r[3][1]);if(c===u&&v===1)off=tot-0;if(inR)tot+=vlen(t);else if(c===u&&off===null)before+=vlen(t)})}
+    if(off===null)off=0;const chT=(B[String(u)]||{t:[]}).t;const chl=chT.reduce((a,t)=>a+vlen(t),0);
+    /* off = parasha chars before this chapter's verse 1 (negative part if chapter starts before parasha) */
+    let o=0;for(let c=r[2][0];c<u;c++){const T=(B[String(c)]||{t:[]}).t;T.forEach((t,vi)=>{const v=vi+1;if(c>r[2][0]||v>=r[2][1])o+=vlen(t)})}if(u===r[2][0]){let pre=0;chT.forEach((t,vi)=>{if(vi+1<r[2][1])pre+=vlen(t)});o=-pre}
+    return {tot,o,chl}};
+  let Y;try{Y=await ytApi()}catch(e){return false}
+  const vk=pi=>"pinkas-ytvid|"+m.list+"|"+pi;const vIndex=pi=>{const x=LS(vk(pi));return x!=null?x:bookPars.findIndex(p=>p[1]===pi)+(m.off||0)};
+  let G=geo(pi),player,ready=false,lastSync=null;
+  const fake=new EventTarget();Object.defineProperty(fake,"duration",{get:()=>{const D=ready?player.getDuration():0;return D&&G.tot?G.chl*D/G.tot:0}});
+  Object.defineProperty(fake,"currentTime",{get:()=>{const D=ready?player.getDuration():0;if(!D||!G.tot)return 0;return player.getCurrentTime()-G.o*D/G.tot},set:v=>{const D=player.getDuration();if(D&&G.tot)player.seekTo(v+G.o*D/G.tot,true)}});
+  Object.defineProperty(fake,"paused",{get:()=>!ready||player.getPlayerState()!==1});
+  Object.defineProperty(fake,"currentSrc",{get:()=>"yt:"+m.list+"|"+pi+"|"+(ready&&player.getVideoData?player.getVideoData().video_id:"")});fake.src="";
+  const info=el("div","tiny");const prv=el("button",null,"‹ video anterior");prv.type="button";const nxt=el("button",null,"video siguiente ›");nxt.type="button";
+  const ps=document.createElement("select");pars.forEach(([r,i])=>{const o=document.createElement("option");o.value=i;o.textContent="פרשת "+r[0];o.selected=i===pi;ps.append(o)});
+  const shift=k=>{const n=Math.max(0,vIndex(pi)+k);LS(vk(pi),n);player.playVideoAt(n)};prv.onclick=()=>shift(-1);nxt.onclick=()=>shift(1);
+  ps.onchange=()=>{pi=+ps.value;LS(pk,pi);G=geo(pi);if(ready)player.playVideoAt(vIndex(pi))};
+  ctl.append(pars.length>1?ps:el("b",null,"פרשת "+PRS[pi][0]),prv,nxt,info);
+  const out=el("div","tiny");ctl.append(out);
+  player=new Y.Player(host,{host:"https://www.youtube-nocookie.com",width:"100%",height:"100%",playerVars:{listType:"playlist",list:m.list,index:vIndex(pi),playsinline:1,rel:0},
+    events:{onReady:()=>{ready=true;audioSync(d,fake,id,u)},onStateChange:e=>{const vd=player.getVideoData&&player.getVideoData();if(vd&&vd.title)info.textContent="Video: "+vd.title+" — si no es la parashá correcta, usa ‹ ›.";fake.dispatchEvent(new Event(e.data===1?"play":"timeupdate"))}}});
+  const iv=setInterval(()=>{if(!d.isConnected){clearInterval(iv);try{player.destroy()}catch(e){}return}if(!ready)return;const t=fake.currentTime,D=fake.duration;
+    if(D&&(t<0||t>D)){const vt=player.getCurrentTime(),VD=player.getDuration(),p=vt/VD*G.tot;let acc=-G.o,c=u;/* find chapter */let cc=null,sum=0;const r=PRS[pi];outer:for(let ch=r[2][0];ch<=r[3][0];ch++){const T=(B[String(ch)]||{t:[]}).t;for(let vi=0;vi<T.length;vi++){const v=vi+1;if((ch>r[2][0]||v>=r[2][1])&&(ch<r[3][0]||v<=r[3][1])){sum+=vlen(T[vi]);if(sum>=p){cc=ch;break outer}}}}
+      if(cc&&cc!==u&&out.dataset.c!==String(cc)){out.dataset.c=String(cc);out.innerHTML="";out.append("El video está leyendo el פרק "+heNum(cc)+" ");const g=el("button","xgo","Ir ahí ›");g.type="button";g.onclick=()=>{const t0=player.getCurrentTime();LS("pinkas-ytres",{list:m.list,t:t0,pi});go({v:"unit",book:id,unit:cc})};out.append(g)}}
+    else{out.textContent="";out.dataset.c="";fake.dispatchEvent(new Event("timeupdate"))}},700);
+  {const rs=LS("pinkas-ytres");if(rs&&rs.list===m.list&&rs.pi===pi){LS("pinkas-ytres",null);const w=setInterval(()=>{if(ready){clearInterval(w);player.seekTo(rs.t,true);player.playVideo()}},300)}}
+  d.open=true;return true}
 function drawYT(box,id,u){const L=(YTB[id]||[]).map((x,i)=>Object.assign({id:"ytb"+i,fixed:1},x)).concat(media.filter(m=>m.mk==="yt"&&m.book===id&&String(m.unit)===String(u)));if(!L.length)return;box.hidden=false;const w=el("div","ytw");
-  L.forEach(m=>{const d=el("details","ytd");const sm=el("summary",null,"▶ "+(m.name||"Video de YouTube"));d.append(sm);d.addEventListener("toggle",()=>{if(d.open&&!d.querySelector("iframe")){const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+(m.yt||"videoseries")+"?"+(m.list?"list="+m.list+"&":"")+"rel=0&playsinline=1";f.allow="accelerometer; autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.className="ytf";f.loading="lazy";d.append(f);if(!m.fixed){const del=el("button","xgo","Quitar");del.type="button";del.onclick=async()=>{if(confirm("¿Quitar este video de esta página?")){await removeDoc(m.id);render()}};d.append(del)}}});w.append(d)});box.append(w)}
+  L.forEach(m=>{const d=el("details","ytd");const sm=el("summary",null,"▶ "+(m.name||"Video de YouTube"));d.append(sm);d.addEventListener("toggle",async()=>{if(d.open&&m.sync&&!d.dataset.y){d.dataset.y="1";if(await ytSync(d,m,id,u))return;d.dataset.y=""}if(d.open&&!d.querySelector("iframe")){const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+(m.yt||"videoseries")+"?"+(m.list?"list="+m.list+"&":"")+"rel=0&playsinline=1";f.allow="accelerometer; autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.className="ytf";f.loading="lazy";d.append(f);if(!m.fixed){const del=el("button","xgo","Quitar");del.type="button";del.onclick=async()=>{if(confirm("¿Quitar este video de esta página?")){await removeDoc(m.id);render()}};d.append(del)}}});w.append(d);{const rs=LS("pinkas-ytres");if(m.sync&&rs&&rs.list===m.list)setTimeout(()=>{d.open=true},50)}});box.append(w)}
 async function addYT(ctx){const url=prompt("Pega el link de YouTube (video o lista de reproducción):");if(!url)return;const p=ytParse(url);if(!p){toast("No reconocí ese link de YouTube.");return}const name=prompt("¿Qué nombre le pongo? (ej.: Parashá en estilo turco)","")||"Video de YouTube";
   const d={id:newId("f"),kind:"media",mk:"yt",yt:p.v||null,list:p.list||null,name,book:ctx.book,unit:ctx.unit,seg:null,at:Date.now()};await save(d);toast("Video agregado a esta página");render()}
 let aFollow=LS("pinkas-afollow")!==false,aMode=null,aUser=0;["touchstart","wheel","keydown"].forEach(ev=>addEventListener(ev,()=>{aUser=Date.now()},{passive:true,capture:true}));
