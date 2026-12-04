@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1c3faa"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="על כן נקוה לך">
-<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796415474"</script><script src="shim.js"></script><script src="sync.js"></script>
+<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796417822"</script><script src="shim.js"></script><script src="sync.js"></script>
 <title>על כן נקוה לך</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Noto+Serif+Hebrew:wght@400;500;700&family=David+Libre:wght@400;500;700&family=Noto+Sans+Hebrew:wght@400;500;600&family=Noto+Rashi+Hebrew:wght@400;600&display=swap">
@@ -996,15 +996,15 @@ function vYtc(v,s){const c=ytcAll().find(x=>x.list===s.list)||{list:s.list,name:
     if(!(d.ids||[]).length){ul.append(el("div","tiny","Sin conexión con YouTube no puedo leer la lista; tus apuntes van por número de clase. Usa ‹ › para cambiar de clase."))}})}
 
 let MBF=null,MBR=null,MBH=null,mbP={};function loadMB(k){if(!mbP[k])mbP[k]=fetch("data/mb/"+k+".json").then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{if(k==="fwd")MBF=j;else if(k==="hal")MBH=j;else MBR=j;return j});return mbP[k]}
-function mbSec(box,title,refs,note){if(!refs||!refs.length)return;const h=el("div","mbs",title);box.append(h);if(note){const n=el("div","tiny",note);n.dir="ltr";n.style.textAlign="left";box.append(n)}const sorted=refs.slice().sort((a,b)=>(a.startsWith("r_")?0:1)-(b.startsWith("r_")?0:1));sorted.forEach(r=>{const c=refChip(r);if(c){const p=r.split("|")[0];const t=p.startsWith("tos_")?"תוספתא":p.startsWith("y_")?"ירושלמי":p.startsWith("m_")?"משנה":p==="G"?"גמרא":p.startsWith("r_")?"רמב״ם":/^(OC|YD|EH|CM)$/.test(p)?"שו״ע":"";if(t)c.prepend(el("span","mbk",t));box.append(c)}})}
+function mbSec(box,title,refs,note,cmp){if(!refs||!refs.length)return;const h=el("div","mbs",title);box.append(h);if(note){const n=el("div","tiny",note);n.dir="ltr";n.style.textAlign="left";box.append(n)}const sorted=refs.slice().sort((a,b)=>(a.startsWith("r_")?0:1)-(b.startsWith("r_")?0:1));sorted.forEach(r=>{const c=refChip(r);if(c){const p=r.split("|")[0];const t=p.startsWith("tos_")?"תוספתא":p.startsWith("y_")?"ירושלמי":p.startsWith("m_")?"משנה":p==="G"?"גמרא":p.startsWith("r_")?"רמב״ם":/^(OC|YD|EH|CM)$/.test(p)?"שו״ע":"";if(t)c.prepend(el("span","mbk",t));if(cmp&&(cmp.side==="g"?/^(m_|tos_|y_)/.test(p):p==="G"))mbCmpBtn(c,r,cmp.mine,cmp.side);box.append(c)}})}
 function gHal(id,u,am,sg){const L=XREF[id]&&XREF[id][String(u)];if(!Array.isArray(L))return [];const o=[];L.forEach(([a,s1,r])=>{if(a===am&&s1>=sg-1&&s1<=sg+2&&/^(r_|OC\||YD\||EH\||CM\|)/.test(r)&&!o.includes(r))o.push(r)});return o}
 function mbComm(id,u,U){const out=[];
   if(id.startsWith("g_")){const L=MBF&&MBF[id]&&MBF[id][String(u)];if(!L||!L.length)return null;
     L.forEach(([am,sg,kd,mk,sn,refs])=>{const i=(am?U.b:0)+sg-1;if(i>=U.t.length)return;out.push([i,()=>{const box=el("div","mbx");const hd=el("div","mbh");hd.append(el("b",null,kd==="MM"?"משנה":kd==="M"?"משנה · "+mk:"ברייתא · "+mk),document.createTextNode(" «"+sn.replace(/\([^)]*\)/g,"").trim()+"…»"));box.append(hd);
       const lab=el("div","tiny",kd==="MM"?"Esta es la משנה; aquí está en el סדר המשנה:":kd==="M"?"La גמרא trae esta משנה:":"Dónde más aparece esta ברייתא:");lab.dir="ltr";lab.style.textAlign="left";box.append(lab);
-      refs.forEach(r=>{const c=refChip(r);if(c){const p=r.split("|")[0];const t=p.startsWith("tos_")?"תוספתא":p.startsWith("y_")?"ירושלמי":p.startsWith("m_")?"משנה":"גמרא";c.prepend(el("span","mbk",t));box.append(c)}});mbSec(box,"הלכה",gHal(id,u,am,sg),"Lo que dicen el רמב״ם y el שולחן ערוך aquí (עין משפט):");return box}])})}
+      const sh=el("div");box.append(sh);mbSec(sh,"",refs,null,{side:"g",mine:()=>gSpan(id,u,i,3)});sh.querySelector(".mbs")?.remove();mbSec(box,"הלכה",gHal(id,u,am,sg),"Lo que dicen el רמב״ם y el שולחן ערוך aquí (עין משפט):");return box}])})}
   else if(/^(m_|tos_|y_)/.test(id)){const R=(MBR&&MBR[id])||{},HH=(MBH&&MBH[id])||{};U.t.forEach((t,i)=>{const k=u+"|"+(i+1);const L=R[k]||[],H=HH[k]||[[],[],[]];const main=H[2]||[];if(!L.length&&!H[0].length&&!H[1].length&&!main.length)return;out.push([i,()=>{const box=el("div","mbx");
-      mbSec(box,"סוגיית הגמרא",main,"Donde la גמרא explica esta משנה:");mbSec(box,"מובא בגמרא",L.filter(r=>!main.includes(r)),"Otros lugares donde la גמרא la cita ("+L.length+"):");
+      const cm={side:"s",mine:async()=>U.t[i]||""};mbSec(box,"סוגיית הגמרא",main,"Donde la גמרא explica esta משנה:",cm);mbSec(box,"מובא בגמרא",L.filter(r=>!main.includes(r)),"Otros lugares donde la גמרא la cita ("+L.length+"):",cm);
       mbSec(box,"הלכה · רמב״ם ושו״ע",H[0],null);mbSec(box,H[0].length?"עוד הלכות מהסוגיות":"הלכה · רמב״ם ושו״ע",H[1],"Según el עין משפט de la גמרא donde se cita esto:");return box}])})}
   if(!out.length)return null;out.unshift([out[0][0],()=>{const d=el("div","tiny",id.startsWith("g_")?"Cada vez que la גמרא trae una משנה (תנן, מתני׳) o una ברייתא (תניא, ת״ר, תנא, ורמינהו, מיתיבי…), aquí ves de dónde es: la משנה, la תוספתא, el ירושלמי u otros lugares de la גמרא donde aparece. «Ir ahí» te lleva al lugar.":"Todo conectado: dónde la גמרא explica esto, dónde más lo cita, y la הלכה (רמב״ם y שולחן ערוך). «Ir ahí» abre el lugar; con «Volver» regresas aquí.");d.dir="ltr";d.style.textAlign="left";return d}]);
   return [id.startsWith("g_")?"משנה וברייתא":"🔗 גמרא והלכה",out]}
@@ -1188,7 +1188,21 @@ const XREF={},XBP={};function loadXB(p){if(!XBP[p])XBP[p]=fetch("data/xb/xr_"+p+
 async function refText(r){const p=r.split("|");try{
   if(p[0]==="G"){const [,gb,gd,ga,gs]=p;const U=await loadBook(gb);const un=U[String(gd)];return ["גמרא "+CAT[gb].he+" "+heNum(+gd)+(+ga?":":".")+" ("+gs+")",un.t[(+ga?un.b:0)+(+gs)-1]||""]}
   if(/^(OC|YD|EH|CM)$/.test(p[0])){const U=await loadBook("h_SA_"+p[0]);const un=U[String(p[1])];return ["שולחן ערוך "+(p[0]==="OC"?"או״ח":SAN[p[0]])+" "+heNum(+p[1])+":"+heNum(+p[2]),un?un.t[+p[2]-1]||"":""]}
-  if(p[0].startsWith("r_")){const U=await loadBook(p[0]);const un=U[String(p[1])];return ["רמב״ם "+CAT[p[0]].he+" "+heNum(+p[1])+":"+heNum(+p[2]),un?un.t[+p[2]-1]||"":""]}}catch(e){}return null}
+  if(p[0].startsWith("r_")){const U=await loadBook(p[0]);const un=U[String(p[1])];return ["רמב״ם "+CAT[p[0]].he+" "+heNum(+p[1])+":"+heNum(+p[2]),un?un.t[+p[2]-1]||"":""]}
+  if(CAT[p[0]]&&p.length===3){const U=await loadBook(p[0]);const un=U[String(p[1])];return [CAT[p[0]].he+" "+heNum(+p[1])+":"+heNum(+p[2]),un?un.t[+p[2]-1]||"":""]}}catch(e){}return null}
+async function gSpan(gb,gd,i,n){const U=await loadBook(gb);const un=U[String(gd)];return un?un.t.slice(i,i+(n||3)).join(" "):""}
+function mbDiff(G,S){const A=S.split(/\s+/).filter(Boolean),B=G.split(/\s+/).filter(Boolean);const a=A.map(gNorm),b=B.map(gNorm);const n=a.length,m=b.length;if(!n||!m||n*m>4e6)return null;
+  const L=Array.from({length:n+1},()=>new Uint16Array(m+1));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]&&a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const ops=[];let i=0,j=0;while(i<n&&j<m){if(a[i]&&a[i]===b[j]){ops.push(["=",B[j]]);i++;j++}else if(L[i+1][j]>=L[i][j+1]){ops.push(["+",A[i]]);i++}else{ops.push(["-",B[j]]);j++}}while(j<m)ops.push(["-",B[j++]]);while(i<n)ops.push(["+",A[i++]]);
+  let f=0,l=-1,best=-1e9,cur=0,st=0;ops.forEach((o,k)=>{const sc=o[0]==="="?1:-0.6;if(cur<=0){cur=sc;st=k}else cur+=sc;if(cur>best){best=cur;f=st;l=k}});const W=ops.slice(f,l+1);const same=W.filter(o=>o[0]==="=").length;if(same<3)return null;
+  const d=el("div","gdf");if(f>0)d.append(el("span","tiny","… "));W.forEach(([t,w])=>{d.append(el(t==="="?"span":t==="+"?"ins":"del",null,w)," ")});if(l<ops.length-1)d.append(el("span","tiny"," …"));
+  return {el:d,same,gl:W.filter(o=>o[0]!=="+").length,sl:W.filter(o=>o[0]!=="-").length}}
+function mbCmpBtn(chip,r,mine,side){const p=r.split("|")[0];const b=el("button","xgo","⇄ Comparar גרסה");b.type="button";b.dir="ltr";const out=el("div");chip.append(b,out);
+  b.onclick=async e=>{e.stopPropagation();if(out.childNodes.length){out.innerHTML="";return}out.append(el("div","tiny","Comparando…"));try{
+    let G,S,nm;if(side==="g"){G=await mine();const x=await refText(r);S=x?x[1]:"";nm=p.startsWith("tos_")?"la תוספתא":p.startsWith("y_")?"el ירושלמי":"la משנה"}
+    else{S=await mine();const [,gb,gd,ga,gs]=r.split("|");const U=await loadBook(gb);const un=U[String(gd)];G=await gSpan(gb,gd,(+ga?un.b:0)+(+gs)-1,3);nm=p.startsWith("tos_")?"la תוספתא":"este texto"}
+    out.innerHTML="";const g=mbDiff(G,S);if(!g){out.append(el("div","tiny","No encontré suficiente texto en común para comparar."));return}
+    const lg=el("div","tiny","Así lo trae la גמרא comparado con "+nm+": lo tachado en rojo está solo en la גמרא; lo verde está solo en "+nm+". ("+g.same+" palabras iguales de "+g.gl+" en la גמרא)");lg.dir="ltr";lg.style.textAlign="left";out.append(lg,g.el)}catch(err){out.innerHTML="";out.append(el("div","tiny","No se pudo comparar."))}}}
 function gNorm(w){return w.normalize("NFD").replace(/[\u0591-\u05C7]/g,"").replace(/[^\u05D0-\u05EA]/g,"").replace(/[ךםןףץ]/g,c=>({"ך":"כ","ם":"מ","ן":"נ","ף":"פ","ץ":"צ"})[c]).replace(/(?<=.)[וי](?=.)/g,"")}
 function girsaDiff(src,gm){const A=src.split(/\s+/).filter(Boolean),B=gm.split(/\s+/).filter(Boolean);const a=A.map(gNorm),b=B.map(gNorm);const n=a.length,m=b.length;
   const L=Array.from({length:n+1},()=>new Uint16Array(m+1));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]&&a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
