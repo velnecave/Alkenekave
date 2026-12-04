@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1c3faa"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="על כן נקוה לך">
-<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796398459"</script><script src="shim.js"></script><script src="sync.js"></script>
+<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796398501"</script><script src="shim.js"></script><script src="sync.js"></script>
 <title>על כן נקוה לך</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Noto+Serif+Hebrew:wght@400;500;700&family=David+Libre:wght@400;500;700&family=Noto+Sans+Hebrew:wght@400;500;600&family=Noto+Rashi+Hebrew:wght@400;600&display=swap">
@@ -1558,7 +1558,8 @@ function audioFor(id,u){const list=[];const a=AUDIO&&AUDIO[id]&&AUDIO[id][String
   media.filter(m=>m.mk==="audio"&&m.book===id&&String(m.unit)===String(u)&&m.seg==null).forEach(m=>list.push({src:"_blob/"+m.asset,title:m.name||"Grabación"}));return list}
 function drawPlayer(box,id,u){drawPlayerList(box,audioFor(id,u));const au=box.querySelector("audio"),pl=box.querySelector(".player");if(au&&pl&&!/^[hk]_|^by_/.test(id))audioSync(pl,au,id,u);drawYT(box,id,u)}
 function ytParse(url){url=(url||"").trim();let m=url.match(/[?&]list=([\w-]+)/);const list=m&&m[1];m=url.match(/(?:youtu\.be\/|v=|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})/);const v=m&&m[1];if(!v&&!list&&/^[\w-]{11}$/.test(url))return {v:url};return v||list?{v,list}:null}
-const YTB={t_Genesis:[{list:"PLnSnZSVXXiY9ChRz6-EQWJqJuLbrC2cMw",name:"Bereshit en estilo turco (Turkish Jewish Heritage) · sigue la lectura",sync:1,off:0}],t_Song_of_Songs:[{yt:"AeUNirHew7o",list:"PLnSnZSVXXiY_8z9NFTDTFuFYQVN8b9-3I",name:"שיר השירים en estilo turco (Turkish Jewish Heritage)"}],t_Esther:[{yt:"KOpbHshOMO8",list:"PLnSnZSVXXiY9MZBvGx2luG5TWuk82bJjA",name:"מגילת אסתר en estilo turco (Turkish Jewish Heritage)"}]};
+const YTP={list:"PL_5buk_m8-Ow267rM0nL1oVxt2oQVL4L2",name:"Parashá de cada semana (lista de YouTube) · sigue la lectura",sync:1,global:1,off:0};
+const YTB={t_Genesis:[{list:"PLnSnZSVXXiY9ChRz6-EQWJqJuLbrC2cMw",name:"Bereshit en estilo turco (Turkish Jewish Heritage) · sigue la lectura",sync:1,off:0},YTP],t_Exodus:[YTP],t_Leviticus:[YTP],t_Numbers:[YTP],t_Deuteronomy:[YTP],t_Song_of_Songs:[{yt:"AeUNirHew7o",list:"PLnSnZSVXXiY_8z9NFTDTFuFYQVN8b9-3I",name:"שיר השירים en estilo turco (Turkish Jewish Heritage)"}],t_Esther:[{yt:"KOpbHshOMO8",list:"PLnSnZSVXXiY9MZBvGx2luG5TWuk82bJjA",name:"מגילת אסתר en estilo turco (Turkish Jewish Heritage)"}]};
 
 function ytFloat(d,inner,onClose){const w=el("div","ytfloat");const bar=el("div","ytbar");const mn=el("button",null,"▁");mn.type="button";mn.title="Achicar / agrandar";mn.onclick=e=>{e.stopPropagation();w.classList.toggle("min");mn.textContent=w.classList.contains("min")?"▢":"▁"};
   const cl=el("button",null,"✕");cl.type="button";cl.title="Cerrar el video";cl.onclick=e=>{e.stopPropagation();onClose();d.open=false;[...d.children].forEach(x=>{if(x.tagName!=="SUMMARY")x.remove()});d.dataset.y=""};
@@ -1575,7 +1576,7 @@ async function ytSync(d,m,id,u){const B=await loadBook(id);const pars=PRS.map((r
     let o=0;for(let c=r[2][0];c<u;c++){const T=(B[String(c)]||{t:[]}).t;T.forEach((t,vi)=>{const v=vi+1;if(c>r[2][0]||v>=r[2][1])o+=vlen(t)})}if(u===r[2][0]){let pre=0;chT.forEach((t,vi)=>{if(vi+1<r[2][1])pre+=vlen(t)});o=-pre}
     return {tot,o,chl}};
   let Y;try{Y=await ytApi()}catch(e){return false}
-  const vk=pi=>"pinkas-ytvid|"+m.list+"|"+pi;const vIndex=pi=>{const x=LS(vk(pi));return x!=null?x:bookPars.findIndex(p=>p[1]===pi)+(m.off||0)};
+  const vk=pi=>"pinkas-ytvid|"+m.list+"|"+pi;const vIndex=pi=>{const x=LS(vk(pi));return x!=null?x:(m.global?pi:bookPars.findIndex(p=>p[1]===pi))+(m.off||0)};
   let G=geo(pi),player,ready=false,lastSync=null;
   const fake=new EventTarget();Object.defineProperty(fake,"duration",{get:()=>{const D=ready?player.getDuration():0;return D&&G.tot?G.chl*D/G.tot:0}});
   Object.defineProperty(fake,"currentTime",{get:()=>{const D=ready?player.getDuration():0;if(!D||!G.tot)return 0;return player.getCurrentTime()-G.o*D/G.tot},set:v=>{const D=player.getDuration();if(D&&G.tot)player.seekTo(v+G.o*D/G.tot,true)}});
