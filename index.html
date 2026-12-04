@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1c3faa"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="על כן נקוה לך">
-<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796421248"</script><script src="shim.js"></script><script src="sync.js"></script>
+<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796421379"</script><script src="shim.js"></script><script src="sync.js"></script>
 <title>על כן נקוה לך</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Noto+Serif+Hebrew:wght@400;500;700&family=David+Libre:wght@400;500;700&family=Noto+Sans+Hebrew:wght@400;500;600&family=Noto+Rashi+Hebrew:wght@400;600&display=swap">
@@ -1632,12 +1632,22 @@ async function ytSync(d,m,id,u){const B=await loadBook(id);const pars=PRS.map((r
   Object.defineProperty(fake,"currentSrc",{get:()=>"yt:"+m.list+"|"+pi+"|"+(ready&&player.getVideoData?player.getVideoData().video_id:"")});fake.src="";
   const info=el("div","tiny");const prv=el("button",null,"‹ video anterior");prv.type="button";const nxt=el("button",null,"video siguiente ›");nxt.type="button";
   const ps=document.createElement("select");pars.forEach(([r,i])=>{const o=document.createElement("option");o.value=i;o.textContent="פרשת "+r[0];o.selected=i===pi;ps.append(o)});
-  const shift=k=>{const n=Math.max(0,vIndex(pi)+k);LS(vk(pi),n);player.playVideoAt(n)};prv.onclick=()=>shift(-1);nxt.onclick=()=>shift(1);
-  ps.onchange=()=>{pi=+ps.value;LS(pk,pi);G=geo(pi);if(ready)player.playVideoAt(vIndex(pi))};
-  const okb=el("button",null,"✓ Este es el correcto");okb.type="button";okb.onclick=()=>{const i=ready&&player.getPlaylistIndex?player.getPlaylistIndex():vIndex(pi);LS(vk(pi),i);toast("Guardado: este video es de פרשת "+PRS[pi][0])};ctl.append(pars.length>1?ps:el("b",null,"פרשת "+PRS[pi][0]),prv,okb,nxt,info);
+  const shift=k=>{AU.man=1;const n=Math.max(0,(ready&&player.getPlaylistIndex?player.getPlaylistIndex():vIndex(pi))+k);LS(vk(pi),n);player.playVideoAt(n)};prv.onclick=()=>shift(-1);nxt.onclick=()=>shift(1);
+  ps.onchange=()=>{pi=+ps.value;LS(pk,pi);G=geo(pi);AU={n:0,seen:new Set(),scan:-1};if(ready)player.playVideoAt(vIndex(pi))};
+  const pn=x=>(x||"").normalize("NFD").replace(/[\u0591-\u05C7]/g,"").replace(/[־\-–]/g," ").replace(/[ךםןףץ]/g,c=>({"ך":"כ","ם":"מ","ן":"נ","ף":"פ","ץ":"צ"})[c]).replace(/\s+/g," ").trim();
+  const parOf=t=>{const T=" "+pn(t)+" ";let best=-1,bl=0;PRS.forEach((r,i)=>{const nm=pn(r[0]);if(nm.length>bl&&(T.includes("פרשת "+nm+" ")||T.includes("פרשת "+nm+" ")||T.includes(" "+nm+" ")&&/פרש/.test(T))){best=i;bl=nm.length}});return best};
+  const TK="pinkas-ytttl|"+m.list;let AU={n:0,seen:new Set(),scan:-1};
+  const autoFix=()=>{if(AU.man||LS("pinkas-ytok|"+m.list+"|"+pi))return;const vd=player.getVideoData&&player.getVideoData();if(!vd||!vd.title)return;const idx=player.getPlaylistIndex?player.getPlaylistIndex():-1;if(idx<0)return;
+    const TT=LS(TK)||{};TT[idx]=vd.title;LS(TK,TT);const want=pn(PRS[pi][0]);const f=parOf(vd.title);
+    if(f===pi||(f>=0&&pn(PRS[f][0]).includes(want))||pn(vd.title).includes("פרשת "+want)||(/פרש/.test(vd.title)&&(" "+pn(vd.title).replace(/[|:,.]/g," ")+" ").includes(" "+want+" "))){LS(vk(pi),idx);LS("pinkas-ytok|"+m.list+"|"+pi,1);info.textContent="✓ Encontré el video de פרשת "+PRS[pi][0]+": "+vd.title;return}
+    const known=Object.keys(TT).find(k=>parOf(TT[k])===pi);const L=(player.getPlaylist&&player.getPlaylist()||[]).length||60;AU.seen.add(idx);
+    let nx=null;if(known!=null&&!AU.seen.has(+known))nx=+known;else if(f>=0&&AU.n<6){nx=((idx+(pi-f))%L+L)%L;if(AU.seen.has(nx))nx=null}
+    if(nx==null){AU.scan++;while(AU.scan<L&&AU.seen.has(AU.scan))AU.scan++;if(AU.scan>=L){info.textContent="No encontré el video de פרשת "+PRS[pi][0]+" en la lista; búscalo con ‹ › y toca ✓.";return}nx=AU.scan}
+    AU.n++;info.textContent="Buscando el video de פרשת "+PRS[pi][0]+"…";player.cuePlaylist({list:m.list,listType:"playlist",index:nx})};
+  const okb=el("button",null,"✓ Este es el correcto");okb.type="button";okb.onclick=()=>{const i=ready&&player.getPlaylistIndex?player.getPlaylistIndex():vIndex(pi);LS(vk(pi),i);LS("pinkas-ytok|"+m.list+"|"+pi,1);toast("Guardado: este video es de פרשת "+PRS[pi][0])};ctl.append(pars.length>1?ps:el("b",null,"פרשת "+PRS[pi][0]),prv,okb,nxt,info);
   const out=el("div","tiny");ctl.append(out);
   player=new Y.Player(host,{host:"https://www.youtube.com",width:"100%",height:"100%",playerVars:{origin:location.origin,listType:"playlist",list:m.list,index:vIndex(pi),playsinline:1,rel:0},
-    events:{onReady:()=>{ready=true;audioSync(d,fake,id,u)},onStateChange:e=>{const vd=player.getVideoData&&player.getVideoData();if(vd&&vd.title)info.textContent="Video: "+vd.title+" — si no es la parashá correcta, usa ‹ ›.";fake.dispatchEvent(new Event(e.data===1?"play":"timeupdate"))}}});
+    events:{onReady:()=>{ready=true;audioSync(d,fake,id,u)},onStateChange:e=>{const vd=player.getVideoData&&player.getVideoData();if(vd&&vd.title)info.textContent="Video: "+vd.title+" — si no es la parashá correcta, usa ‹ ›.";if(e.data===5||e.data===1||e.data===-1)setTimeout(autoFix,300);fake.dispatchEvent(new Event(e.data===1?"play":"timeupdate"))}}});
   const iv=setInterval(()=>{if(!d.isConnected){clearInterval(iv);try{player.destroy()}catch(e){}return}if(!ready)return;const t=fake.currentTime,D=fake.duration;
     if(D&&(t<0||t>D)){const vt=player.getCurrentTime(),VD=player.getDuration(),p=vt/VD*G.tot;let acc=-G.o,c=u;/* find chapter */let cc=null,sum=0;const r=PRS[pi];outer:for(let ch=r[2][0];ch<=r[3][0];ch++){const T=(B[String(ch)]||{t:[]}).t;for(let vi=0;vi<T.length;vi++){const v=vi+1;if((ch>r[2][0]||v>=r[2][1])&&(ch<r[3][0]||v<=r[3][1])){sum+=vlen(T[vi]);if(sum>=p){cc=ch;break outer}}}}
       if(cc&&cc!==u&&out.dataset.c!==String(cc)){out.dataset.c=String(cc);out.innerHTML="";out.append("El video está leyendo el פרק "+heNum(cc)+" ");const g=el("button","xgo","Ir ahí ›");g.type="button";g.onclick=()=>{const t0=player.getCurrentTime();LS("pinkas-ytres",{list:m.list,t:t0,pi});go({v:"unit",book:id,unit:cc})};out.append(g)}}
