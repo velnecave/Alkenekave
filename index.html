@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1c3faa"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="על כן נקוה לך">
-<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796386554"</script><script src="shim.js"></script><script src="sync.js"></script>
+<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796388995"</script><script src="shim.js"></script><script src="sync.js"></script>
 <title>על כן נקוה לך</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Noto+Serif+Hebrew:wght@400;500;700&family=David+Libre:wght@400;500;700&family=Noto+Sans+Hebrew:wght@400;500;600&family=Noto+Rashi+Hebrew:wght@400;600&display=swap">
@@ -903,7 +903,8 @@ function rcProbe(tx){const s=String(tx||"").replace(/\([^)]*\)|\[[^\]]*\]/g," ")
 function rcAssign(ents,segs){const N=segs.map(rcWords);let last=0;return ents.map(tx=>{const p=rcProbe(tx);if(p){for(let j=last;j<N.length;j++)if(N[j].includes(" "+p+" ")){last=j;return j}for(let j=0;j<last;j++)if(N[j].includes(" "+p+" ")){return j}}return last})}
 function rcComm(U,name,amud){const c=(U.c||[]).find(x=>x[0]===name);return c?c[1].filter(e=>e[0]===(amud?"ע״ב":"ע״א")).map(e=>e[1]):[]}
 function rcForSeg(U,name,i){const am=i>=U.b?1:0,lo=am?U.b:0,hi=am?U.t.length:U.b;const E=rcComm(U,name,am);if(!E.length)return {hit:[],all:[]};const A=rcAssign(E,U.t.slice(lo,hi));return {hit:E.filter((x,k)=>A[k]===i-lo),all:E}}
-function rcList(arr,cls){const d=el("div");arr.forEach(t=>{const p=el("p",cls||"rcp");const k=dhOf(t);if(k){p.append(el("b",null,k),document.createTextNode(t.slice(k.length)))}else p.textContent=t;d.append(p)});return d}
+function bnLink(p,t){const m=typeof t==="string"&&t.match(/〔בית נתן[^〕]*עמ׳ (\d+)/);if(!m)return;const a=el("a","xgo","ver la página del ספר ↗");a.href="https://www.hebrewbooks.org/pdfpager.aspx?req=6158&pgnum="+m[1];a.target="_blank";a.rel="noopener";a.dir="ltr";a.onclick=e=>e.stopPropagation();p.append(" ",a)}
+function rcList(arr,cls){const d=el("div");arr.forEach(t=>{const p=el("p",cls||"rcp");const k=dhOf(t);if(k){p.append(el("b",null,k),document.createTextNode(t.slice(k.length)))}else p.textContent=t;bnLink(p,t);d.append(p)});return d}
 function rifComm(id,u,U){if(!id.startsWith("rif_"))return null;const out=[];U.t.forEach((t,i)=>{if(!t)return;out.push([i,()=>{const b=el("button","xgo","⚖ Comparar lado a lado: גמרא · רש״י · רבינו יונה · רמב״ם · שו״ע ›");b.type="button";b.dir="ltr";b.onclick=e=>{e.stopPropagation();go({v:"rcmp",book:id,unit:u,seg:i})};return b}])});
   if(!out.length)return null;out.unshift([0,()=>{const d=el("div","tiny","Toca «Comparar» en cualquier parte del רי״ף para verla junto a la גמרא de donde sale (con רש״י y מהרש״א), רבינו יונה, el רמב״ם y el שולחן ערוך, y las diferencias de גרסה.");d.dir="ltr";d.style.textAlign="left";return d}]);return ["⚖ השוואה",out]}
 function vRcmp(v,s){const id=s.book,u=+s.unit,b=CAT[id];if(!b){back();return}$("title").textContent="⚖ "+b.he+" דף "+heNum(u);
@@ -1116,7 +1117,7 @@ function sidePanel(rd,comms,build){if(sidePanel.extra){comms=comms.concat(sidePa
   if(!comms.length){w.classList.add("solo");rc.remove();return}
   const tabs=el("div","drh"),body=el("div");rc.append(tabs,body);
   w._show=n=>{let cs=null;if(rc.scrollTop>20){const rt=rc.getBoundingClientRect().top;const tp=[...rc.querySelectorAll("p.re")].find(p=>p.getBoundingClientRect().top>=rt-4);if(tp)cs=+tp.dataset.rs}if(cs==null)cs=rc.dataset.cur?+rc.dataset.cur:visSeg(w);const c=comms.find(x=>x[0]===n)||comms[0];[...tabs.children].forEach(b=>b.setAttribute("aria-pressed",String(b.textContent===c[0])));body.innerHTML="";
-    c[1].forEach(([sg,tx])=>{const k=typeof tx==="string"?tx.indexOf(" – "):-1;const p=el("p","re");if(typeof tx==="function")p.append(tx());else if(k>0&&k<90){p.append(el("b",null,tx.slice(0,k)),document.createTextNode(" – "+tx.slice(k+3)))}else p.textContent=tx;p.dataset.rs=sg;{const dh=dhOf(tx);if(dh)p.dataset.dh=dh}
+    c[1].forEach(([sg,tx])=>{const k=typeof tx==="string"?tx.indexOf(" – "):-1;const p=el("p","re");if(typeof tx==="function")p.append(tx());else if(k>0&&k<90){p.append(el("b",null,tx.slice(0,k)),document.createTextNode(" – "+tx.slice(k+3)))}else p.textContent=tx;p.dataset.rs=sg;bnLink(p,tx);{const dh=dhOf(tx);if(dh)p.dataset.dh=dh}
       p.onclick=()=>{rc.querySelectorAll(".hl").forEach(x=>x.classList.remove("hl"));p.classList.add("hl");dhShow(rc,[p]);const s=gc.querySelector('.seg[data-seg="'+sg+'"]');if(s){s.classList.remove("flash");void s.offsetWidth;s.classList.add("flash")}};body.append(p)});
     rc.dataset.man="";rc.scrollTop=0;if(cs!=null&&!isNaN(cs)){rc.dataset.cur=String(cs);rashiTo(rc,cs,false)}};
   comms.forEach(([n])=>{const b=el("button","stab",n);b.type="button";b.onclick=()=>{const y=scrollY;LS("pinkas-stab",n);document.querySelectorAll(".dside").forEach(x=>x._show&&x._show(n));scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y))};tabs.append(b)});
