@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1c3faa"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="על כן נקוה לך">
-<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796325501"</script><script src="shim.js"></script><script src="sync.js"></script>
+<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796386554"</script><script src="shim.js"></script><script src="sync.js"></script>
 <title>על כן נקוה לך</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Noto+Serif+Hebrew:wght@400;500;700&family=David+Libre:wght@400;500;700&family=Noto+Sans+Hebrew:wght@400;500;600&family=Noto+Rashi+Hebrew:wght@400;600&display=swap">
@@ -58,6 +58,7 @@ main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px
 mark.dhm{background:rgba(255,196,0,.32);color:inherit;border-radius:3px;box-shadow:0 0 0 1px rgba(255,170,0,.35)}
 .seg.flash{animation:fls 1.4s ease}.seg.aplay{background:rgba(53,87,183,.13);border-radius:4px;box-shadow:0 0 0 2px rgba(53,87,183,.13)}.asy{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.asy button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 10px;cursor:pointer}.asy button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}@keyframes fls{0%,40%{background:#fff1c9}100%{background:transparent}}
 @media (max-width:600px){.dside{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.dr{font-size:calc(var(--fs) * .68);padding-right:8px;text-align:right}.dg p{text-align:right}}
+.rcg{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px;direction:rtl;margin-top:8px}.rcc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}@media(min-width:700px){.rcc{max-height:85vh;overflow:auto}}.rcc h4{margin:0 0 6px;font-size:16px;color:var(--blue);position:sticky;top:-10px;background:var(--bg);padding:4px 0}.rcc h5{margin:10px 0 4px;font-size:14px;opacity:.85}.rcc.rf{border-color:#b9770e}.rcc.ry{border-color:#1e8449}.rct,.rcp{font-family:var(--ctext,var(--text));font-size:calc(var(--fs) * .92);line-height:1.8;direction:rtl;text-align:right;margin:0 0 6px}.rct{font-family:var(--text);font-size:var(--fs)}.rcp.gr{opacity:.9;border-right:3px solid #b9770e;padding-right:6px}.rcgs.off{opacity:.5}.rcgs.off .rct{font-size:calc(var(--fs) * .8)}.rcd summary{cursor:pointer;font-size:14px;margin:6px 0}
 .gdf{font-family:var(--text);font-size:calc(var(--fs) * .9);line-height:1.9;direction:rtl;text-align:right;margin-top:6px;padding:8px;border-radius:8px;background:var(--bar)}.gdf del{color:#c0392b;text-decoration:line-through;opacity:.8}.gdf ins{color:#1e8449;text-decoration:none;border-bottom:2px solid #1e8449}
 .bks{margin:10px 0 14px}.bkc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;direction:rtl}.bkc .chip.on{border-color:var(--blue);color:var(--blue);background:var(--bar)}.bkh{display:block;font-size:14px;margin:6px 0}.bkr{display:flex;flex-direction:column;gap:8px}.bkit{text-align:right;direction:rtl;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);cursor:pointer;font:inherit}.bkt{font-weight:600;color:var(--blue);font-size:14px}.bkx{font-family:var(--text);font-size:16px;line-height:1.6;margin-top:3px}
 .xb.md{border-right:3px solid #8e44ad}
@@ -571,9 +572,9 @@ function groupBy(ids,f){const m=new Map();ids.forEach(id=>{const g=f(CAT[id]);if
 const CATS=[
  {id:"tanaj",he:"תנ״ך",es:"Torá, Neviim, Ketuvim · רש״י, מצודות, אונקלוס · תורה תמימה · אור החיים",groups:groupBy(byPrefix("t_"),b=>({Torah:"תורה",Prophets:"נביאים",Writings:"כתובים"})[b.g])},
  {id:"mishna",he:"משנה",es:"ברטנורא · פירוש המשניות לרמב״ם · תפארת ישראל · עיקר תוספות יום טוב",groups:groupBy(byPrefix("m_"),b=>"סדר "+(SEDER[b.g]||b.g))},
- {id:"gemara",he:"תלמוד בבלי",es:"רש״י · תוספות · שטיינזלץ · מאירי · רי״ף",groups:[...groupBy(byPrefix("g_"),b=>"סדר "+(SEDER[b.g]||b.g)),{he:"רי״ף",books:byPrefix("rif_")}]},
+ {id:"gemara",he:"תלמוד בבלי",es:"רש״י · תוספות · מהרש״א · שטיינזלץ · מאירי · גרסאות",groups:[...groupBy(byPrefix("g_"),b=>"סדר "+(SEDER[b.g]||b.g))]},
  {id:"yer",he:"תלמוד ירושלמי",es:"פני משה · קרבן העדה · por perek y halajá",groups:groupBy(byPrefix("y_"),b=>"סדר "+(SEDER[b.g]||b.g))},
- {id:"halaja",he:"הלכה",es:"שולחן ערוך (4 חלקים) · באר היטב · משנה ברורה · טור · בית יוסף",groups:[{he:"שולחן ערוך",books:["h_SA_OC","h_SA_YD","h_SA_EH","h_SA_CM"]},{he:"טור ובית יוסף",books:["by_OC","by_YD","by_EH","by_CM"]}]},
+ {id:"halaja",he:"הלכה",es:"רי״ף (con רבינו יונה y comparativo) · שולחן ערוך · משנה ברורה · טור · בית יוסף",groups:[{he:"רי״ף",books:byPrefix("rif_")},{he:"שולחן ערוך",books:["h_SA_OC","h_SA_YD","h_SA_EH","h_SA_CM"]},{he:"טור ובית יוסף",books:["by_OC","by_YD","by_EH","by_CM"]}]},
  {id:"musar",he:"מוסר",es:"מנורת המאור – ר׳ ישראל אלנקאוה (ed. Enelow)",groups:[{he:"",books:["u_menorat"]}]},
  {id:"rambam",he:"רמב״ם",es:"משנה תורה · כסף משנה · השגות הראב״ד · מגיד משנה · הקדמות שטיינזלץ",groups:groupBy(byPrefix("r_"),b=>"ספר "+b.g)},
  {id:"shal",he:"שלשלת הקבלה",es:"La cadena de la tradición, las 13 מידות y quién es cada sabio",groups:[{he:"מקורות",books:["k_rambam","k_sherira"]},{he:"כללי התלמוד",books:["k_darkhei","k_chajes"]},{he:"י״ג מידות שהתורה נדרשת בהן",books:["k_baraita","k_amiel"]}]},
@@ -585,7 +586,7 @@ const PRS=[["בראשית","t_Genesis",[1,1],[6,8]],["נח","t_Genesis",[6,9],[1
 function heNumG(n){const s=heNum(n);return s.length===1?s+"׳":s.slice(0,-1)+"״"+s.slice(-1)}
 const isDaf=id=>id.startsWith("g_")||id.startsWith("rif_");
 function unitName(id,u){const b=CAT[id];return b.label+" "+heNum(u)}
-function catOf(id){if(id.startsWith("t_"))return "tanaj";if(id.startsWith("m_"))return "mishna";if(isDaf(id))return "gemara";if(id.startsWith("h_")||id.startsWith("by_"))return "halaja";if(id.startsWith("r_"))return "rambam";if(id.startsWith("k_"))return "shal";if(id.startsWith("y_"))return "yer";if(id.startsWith("sm_"))return "tanaj";if(id.startsWith("u_"))return "musar";return "mine"}
+function catOf(id){if(id.startsWith("t_"))return "tanaj";if(id.startsWith("m_"))return "mishna";if(id.startsWith("rif_"))return "halaja";if(isDaf(id))return "gemara";if(id.startsWith("h_")||id.startsWith("by_"))return "halaja";if(id.startsWith("r_"))return "rambam";if(id.startsWith("k_"))return "shal";if(id.startsWith("y_"))return "yer";if(id.startsWith("sm_"))return "tanaj";if(id.startsWith("u_"))return "musar";return "mine"}
 function sefUrl(id,u){const b=CAT[id];if(!b||!b.sef)return null;return "https://www.sefaria.org/"+encodeURI(b.sef)+"."+u+(isDaf(id)?"a":"")+"?lang=he"}
 
 /* ---------- estado ---------- */
@@ -673,7 +674,7 @@ function render(){const s=cur(),v=$("view");v.innerHTML="";hidePill();
   const parent=st().length>1?st()[st().length-2]:null;
   $("back").hidden=!parent;if(parent){const pl=label(parent);$("back").textContent=s.v==="unit"?(CAT[s.book]?CATS.find(c=>c.id===catOf(s.book)).he+" - "+CAT[s.book].he:pl):pl.split(" - ").pop()}
   $("homeBtn").hidden=s.v==="home";$("listBtn").hidden=s.v!=="unit";
-  ({home:vHome,cat:vCat,book:vBook,unit:vUnit,daily:vDaily,shiurim:vShiurim,notes:vNotes,words:vWords,recs:vRecs,siddur:vSiddur,cmp:vCmp,studied:vStudied,activity:vActivity,chain:vChain,topics:vTopics,topic:vTopic,lesson:vLesson})[s.v](v,s);
+  ({home:vHome,cat:vCat,book:vBook,unit:vUnit,daily:vDaily,shiurim:vShiurim,notes:vNotes,words:vWords,recs:vRecs,siddur:vSiddur,cmp:vCmp,rcmp:vRcmp,studied:vStudied,activity:vActivity,chain:vChain,topics:vTopics,topic:vTopic,lesson:vLesson})[s.v](v,s);
   drawTabs()}
 
 /* ---------- inicio ---------- */
@@ -896,6 +897,55 @@ function bookSearch(v,id,b){const box=el("div","bks");const q=el("input","search
       else r.onclick=()=>go({v:"unit",book:id,unit:u,seg:k});res.append(r)})};
   let tmr;q.oninput=()=>{clearTimeout(tmr);tmr=setTimeout(run,250)};box.append(q,chips);if(hal)box.append(hal);box.append(res);v.append(box);if(q.value||bsTop[id]||bsHal[id])run()}
 let cmpF=LS("pinkas-cmpf")||"",cmpSrc="s";const uKey=k=>"pinkas-mmu|"+k;
+const RCM={};function loadRCM(b){if(!RCM[b])RCM[b]=fetch("data/rcmp/"+b+".json").then(r=>r.ok?r.json():{}).catch(()=>({}));return RCM[b]}
+function rcWords(t){return " "+String(t||"").split(/\s+/).map(gNorm).filter(Boolean).join(" ")+" "}
+function rcProbe(tx){const s=String(tx||"").replace(/\([^)]*\)|\[[^\]]*\]/g," ");let d=dhOf(s);if(!d){const k=s.search(/[.:–]/);d=k>0&&k<80?s.slice(0,k):s}const w=d.replace(/וכו['׳]?|וגו['׳]?|כו['׳]|ד["״]ה|גמ['׳]|מתני['׳]|בא["״]ד/g," ").split(/\s+/).map(gNorm).filter(x=>x.length>1);return w.slice(0,3).join(" ")}
+function rcAssign(ents,segs){const N=segs.map(rcWords);let last=0;return ents.map(tx=>{const p=rcProbe(tx);if(p){for(let j=last;j<N.length;j++)if(N[j].includes(" "+p+" ")){last=j;return j}for(let j=0;j<last;j++)if(N[j].includes(" "+p+" ")){return j}}return last})}
+function rcComm(U,name,amud){const c=(U.c||[]).find(x=>x[0]===name);return c?c[1].filter(e=>e[0]===(amud?"ע״ב":"ע״א")).map(e=>e[1]):[]}
+function rcForSeg(U,name,i){const am=i>=U.b?1:0,lo=am?U.b:0,hi=am?U.t.length:U.b;const E=rcComm(U,name,am);if(!E.length)return {hit:[],all:[]};const A=rcAssign(E,U.t.slice(lo,hi));return {hit:E.filter((x,k)=>A[k]===i-lo),all:E}}
+function rcList(arr,cls){const d=el("div");arr.forEach(t=>{const p=el("p",cls||"rcp");const k=dhOf(t);if(k){p.append(el("b",null,k),document.createTextNode(t.slice(k.length)))}else p.textContent=t;d.append(p)});return d}
+function rifComm(id,u,U){if(!id.startsWith("rif_"))return null;const out=[];U.t.forEach((t,i)=>{if(!t)return;out.push([i,()=>{const b=el("button","xgo","⚖ Comparar lado a lado: גמרא · רש״י · רבינו יונה · רמב״ם · שו״ע ›");b.type="button";b.dir="ltr";b.onclick=e=>{e.stopPropagation();go({v:"rcmp",book:id,unit:u,seg:i})};return b}])});
+  if(!out.length)return null;out.unshift([0,()=>{const d=el("div","tiny","Toca «Comparar» en cualquier parte del רי״ף para verla junto a la גמרא de donde sale (con רש״י y מהרש״א), רבינו יונה, el רמב״ם y el שולחן ערוך, y las diferencias de גרסה.");d.dir="ltr";d.style.textAlign="left";return d}]);return ["⚖ השוואה",out]}
+function vRcmp(v,s){const id=s.book,u=+s.unit,b=CAT[id];if(!b){back();return}$("title").textContent="⚖ "+b.he+" דף "+heNum(u);
+  const box=el("div","rcw");v.append(box);box.append(el("div","tiny","Cargando…"));
+  Promise.all([loadBook(id),loadRCM(id)]).then(async([UU,M])=>{if(!box.isConnected)return;const U=UU[String(u)];box.innerHTML="";if(!U){box.append(el("p","tiny","No encontré este דף."));return}
+    let i=Math.min(Math.max(0,+s.seg||0),U.t.length-1);while(i<U.t.length-1&&!U.t[i])i++;const am=i>=U.b?1:0,sg=i-(am?U.b:0)+1;const src=U.t[i]||"";const X=M[u+"|"+am+"|"+sg]||{g:[],h:[]};
+    const nav=el("div","cmpnav");const mv=(nu,ns)=>{const t=st();t[t.length-1]=Object.assign({},s,{unit:nu,seg:ns});persist();render();scrollTo(0,0)};
+    const pv=el("button","btn","‹ Anterior");pv.onclick=()=>{if(i>0)mv(u,i-1);else if(UU[String(u-1)])mv(u-1,UU[String(u-1)].t.length-1)};pv.disabled=i===0&&!UU[String(u-1)];
+    const nx=el("button","btn","Siguiente ›");nx.onclick=()=>{if(i<U.t.length-1)mv(u,i+1);else if(UU[String(u+1)])mv(u+1,0)};nx.disabled=i>=U.t.length-1&&!UU[String(u+1)];
+    nav.append(pv,el("span","cmpn","דף "+heNum(u)+(am?" ע״ב":" ע״א")+" · "+(i+1)+"/"+U.t.length),nx);box.append(nav);
+    const grid=el("div","rcg");box.append(grid);
+    const col=(t,cls)=>{const c=el("div","rcc "+(cls||""));c.append(el("h4",null,t));grid.append(c);return c};
+    /* רי״ף */
+    const cR=col("רי״ף","rf");cR.append(el("div","rct",src));const op=el("button","xgo","Abrir en el רי״ף ›");op.type="button";op.dir="ltr";op.onclick=()=>go({v:"unit",book:id,unit:u,seg:i});cR.append(op);
+    const gs=rcForSeg(U,"גרסאות",i);if(gs.hit.length){cR.append(el("h5",null,"גרסאות"));cR.append(rcList(gs.hit,"rcp gr"))}
+    const gW=el("div");cR.append(gW);
+    /* גמרא + רש״י + מהרש״א */
+    const cG=col("גמרא · רש״י · מהרש״א","gm");let gmAll="";
+    if(!X.g.length)cG.append(el("div","tiny","No encontré el lugar exacto en la גמרא para esta parte del רי״ף."));
+    {const SW=new Set(src.split(/\s+/).map(gNorm).filter(w=>w.length>1));const sc=t=>String(t||"").split(/\s+/).map(gNorm).filter(w=>w.length>1&&SW.has(w)).length;const G=new Map();
+     for(const r of X.g){const [,gb,gd,ga,gs2]=r.split("|");let GU;try{GU=(await loadBook(gb))[String(gd)]}catch(e){}if(!GU)continue;let gi=(+ga?GU.b:0)+(+gs2)-1,bs=sc(GU.t[gi]);for(let k=Math.max(0,gi-3);k<=Math.min(GU.t.length-1,gi+3);k++){const x=sc(GU.t[k]);if(x>bs+1){bs=x;gi=k}}
+       const key=gb+"|"+gd;if(!G.has(key))G.set(key,{gb,gd:+gd,GU,on:new Set()});G.get(key).on.add(gi)}
+     for(const {gb,gd,GU,on} of [...G.values()].slice(0,4)){const L=[...on].sort((x,y)=>x-y);let lo=L[0],hi=L[L.length-1];if(hi-lo>12){hi=lo+12}
+       for(let gi=lo;gi<=hi;gi++){const gt=GU.t[gi]||"";if(!gt)continue;const lit=on.has(gi);if(lit)gmAll+=" "+gt;
+         const hd=el("div","xh");hd.append(el("b",null,CAT[gb].he+" "+heNum(gd)+(gi>=GU.b?":":".")+(lit?"":" · el רי״ף no lo trae")));const g=el("button","xgo","Ir ahí ›");g.type="button";g.dir="ltr";g.onclick=()=>go({v:"unit",book:gb,unit:gd,seg:gi});hd.append(g);
+         const blk=el("div","rcgs"+(lit?"":" off"));blk.append(hd,el("div","rct",gt));cG.append(blk);
+         const rs=rcForSeg(GU,"רש״י",gi);if(rs.hit.length){blk.append(el("h5",null,"רש״י"));blk.append(rcList(rs.hit))}
+         const mh=rcForSeg(GU,"מהרש״א",gi);if(mh.hit.length){const dt=el("details","rcd");dt.append(el("summary",null,"מהרש״א ("+mh.hit.length+")"),rcList(mh.hit));blk.append(dt)}
+         const gg=rcForSeg(GU,"גרסאות",gi);if(gg.hit.length){const dt=el("details","rcd");dt.append(el("summary",null,"גרסאות והגהות ("+gg.hit.length+")"),rcList(gg.hit,"rcp gr"));blk.append(dt)}}}
+     if(G.size)cG.insertBefore((()=>{const d=el("div","tiny","Lo atenuado es la גמרא que está en medio y que el רי״ף no copia.");d.dir="ltr";d.style.textAlign="left";return d})(),cG.children[1])}
+    if(gmAll.trim()){const gb2=el("button","xgo","⇄ גרסת הרי״ף מול הגמרא (palabra por palabra)");gb2.type="button";gb2.dir="ltr";gb2.onclick=()=>{if(gW.childNodes.length){gW.innerHTML="";return}const g=girsaDiff(src,gmAll);if(!g){gW.append(el("div","tiny","No encontré palabras en común."));return}const lg=el("div","tiny","Rojo tachado: está en nuestra גמרא y el רי״ף no lo trae. Verde: lo trae el רי״ף y no está en nuestra גמרא (su גרסה o su resumen). "+g.same+" de "+g.tot+" palabras iguales.");lg.dir="ltr";lg.style.textAlign="left";gW.append(lg,g.el)};cR.append(gb2);cR.append(gW)}
+    /* רבינו יונה */
+    const cY=col("רבינו יונה","ry");const ry=rcForSeg(U,"רבינו יונה",i);
+    if(!ry.all.length)cY.append(el("div","tiny",id==="rif_Berakhot"?"רבינו יונה no comenta esta parte.":"רבינו יונה escribió sobre el רי״ף solo en ברכות."));
+    else{if(ry.hit.length)cY.append(rcList(ry.hit));else cY.append(el("div","tiny","No encontré el comentario exacto de esta línea."));const dt=el("details","rcd");dt.append(el("summary",null,"Todo רבינו יונה de este עמוד ("+ry.all.length+")"),rcList(ry.all));cY.append(dt)}
+    /* רמב״ם / שו״ע */
+    const cM=col("רמב״ם","rm"),cS=col("שולחן ערוך","sa");const RM=X.h.filter(r=>r.startsWith("r_")),SA=X.h.filter(r=>!r.startsWith("r_"));
+    const addH=(c,refs,who)=>{if(!refs.length){c.append(el("div","tiny","No hay עין משפט para esta parte."));return}refs.slice(0,8).forEach(r=>{const ch=refChip(r);if(!ch)return;c.append(ch);const cb=el("button","xgo","⇄ comparar con el רי״ף");cb.type="button";cb.dir="ltr";const o=el("div");ch.append(cb,o);cb.onclick=async e=>{e.stopPropagation();if(o.childNodes.length){o.innerHTML="";return}const x=await refText(r);const g=x&&girsaDiff(src,x[1]);if(!g){o.append(el("div","tiny","No encontré palabras en común."));return}const lg=el("div","tiny","Rojo tachado: lo dice "+who+" y el רי״ף no. Verde: lo dice el רי״ף y "+who+" no. "+g.same+" de "+g.tot+" palabras iguales.");lg.dir="ltr";lg.style.textAlign="left";o.append(lg,g.el)}})};
+    addH(cM,RM,"el רמב״ם");addH(cS,SA,"el שולחן ערוך");
+    const q=el("button","btn","✦ Preguntar: ¿el רמב״ם y el שו״ע paskenan como el רי״ף aquí?");q.onclick=()=>{openAsk({book:id,unit:u,seg:i,segText:src});setTimeout(()=>{$("a-q").value="Compara esta parte del רי״ף con la גמרא de donde sale, con רש״י y רבינו יונה, y con lo que pasken el רמב״ם y el שולחן ערוך. ¿Coinciden? Señala diferencias de גרסה. Cita solo lo que está en los textos.";askSend()},60)};box.append(q);
+  })}
+
 function vCmp(v,s){$("title").textContent="⚖ פסקים";const box=el("div","cmpwrap");v.append(box);box.append(el("div","tiny","Cargando…"));
   Promise.all([loadMMP(),loadBook("u_menorat")]).then(([MP,U])=>{if(!box.isConnected)return;const T=CAT.u_menorat.titles||[];
     const all=MP.p||[];const verd=k=>(LS(uKey(k))||{}).v||"";const mx=k=>Math.max(0,...Object.values((MP.s||{})[k]||{}).map(x=>x[1]));
@@ -951,7 +1001,7 @@ function vUnit(v,s){const id=s.book,b=CAT[id];if(!b){back();return}const u=s.uni
   const pb=el("button","btn","+ Pegar texto");pb.onclick=()=>openPaste(null,{book:id,unit:u,where:b.he+" · "+unitName(id,u)});
   const fb=el("button","btn","+ Archivo");fb.onclick=()=>pickFile({book:id,unit:u,seg:null});const yb=el("button","btn","▶ YouTube");yb.onclick=()=>addYT({book:id,unit:u});const rb=el("button","btn","🎙 Grabar");rb.onclick=()=>{const on=document.querySelector("#reader .seg.on");startRec({book:id,unit:u,seg:on?+on.dataset.seg:null})};
   const cb=el("button","btn","Copiar todo");cb.onclick=()=>copyAll();
-  const askB=el("button","btn","✦ Preguntar");askB.onclick=()=>openAsk({book:id,unit:u});const aa=el("button","btn","Aa · letra y puntos");tools.append(db,fb,rb,yb,askB,am,ap,aa);v.append(tools);
+  const askB=el("button","btn","✦ Preguntar");askB.onclick=()=>openAsk({book:id,unit:u});const aa=el("button","btn","Aa · letra y puntos");if(id.startsWith("rif_")){const cb=el("button","btn","⚖ Comparar");cb.onclick=()=>go({v:"rcmp",book:id,unit:u,seg:0});tools.append(cb)}tools.append(db,fb,rb,yb,askB,am,ap,aa);v.append(tools);
   {const pn=el("div","vfp");pn.hidden=!window.__vfOpen;aa.onclick=()=>{pn.hidden=!pn.hidden;window.__vfOpen=!pn.hidden};
     const r1=el("div","vfr");r1.append(el("span","vfl","Puntos:"));[["t","ניקוד וטעמים"],["n","solo ניקוד"],["x","sin puntos"]].forEach(([k,l])=>{const b2=el("button","btn"+(vmode===k?" on":""),l);b2.onclick=()=>{vmode=k;LS("pinkas-vmode",k);keepPos(()=>render())};r1.append(b2)});
     const r2=el("div","vfr");r2.append(el("span","vfl","Letra del texto:"));Object.entries(FONTS).forEach(([k,[l,ff]])=>{const b2=el("button","btn"+(tfont===k?" on":""),l);b2.style.fontFamily=ff+',"Noto Serif Hebrew",serif';b2.onclick=()=>{tfont=k;LS("pinkas-font",k);applyFonts();keepPos(()=>render())};r2.append(b2)});
@@ -1097,7 +1147,7 @@ function refChip(r){const p=r.split("|");let bk,c,h,lab,ext=false,url="";
     loadBook(gb).then(U=>{const un=U&&U[String(gd)];if(!un){tx.textContent="(no encontré el texto)";return}const i=(+ga?un.b:0)+(+gs)-1;tx.textContent=un.t[i]||"";g.onclick=e=>{e.stopPropagation();go({v:"unit",book:gb,unit:+gd,seg:i})}}).catch(()=>{tx.textContent="(no se pudo cargar)"});hd.append(g);return box}
   else if(p[0]==="F"){const [,rb,rd,ra,rs]=p;if(!CAT[rb])return null;bk=rb;c=rd;lab="רי״ף "+CAT[rb].he.replace(/^רי"ף |^רי״ף /,"")+" דף "+heNum(+rd)+(+ra?" ע״ב":" ע״א");
     const box=el("div","xb rf");const hd=el("div","xh");hd.append(el("b",null,lab));const g=el("button","xgo","Ir ahí ›");g.type="button";g.dir="ltr";const tx=el("div","xtx","…");box.append(hd,tx);
-    loadBook(rb).then(U=>{const un=U&&U[String(rd)];if(!un){tx.textContent="(no encontré el texto)";return}const i=(+ra?un.b:0)+(+rs)-1;tx.textContent=un.t[i]||"(no encontré el texto)";g.onclick=e=>{e.stopPropagation();go({v:"unit",book:rb,unit:+rd,seg:i})}}).catch(()=>{tx.textContent="(no se pudo cargar)"});hd.append(g);return box}
+    loadBook(rb).then(U=>{const un=U&&U[String(rd)];if(!un){tx.textContent="(no encontré el texto)";return}const i=(+ra?un.b:0)+(+rs)-1;tx.textContent=un.t[i]||"(no encontré el texto)";g.onclick=e=>{e.stopPropagation();go({v:"unit",book:rb,unit:+rd,seg:i})};const cp=el("button","xgo","⚖ Comparar ›");cp.type="button";cp.dir="ltr";cp.onclick=e=>{e.stopPropagation();go({v:"rcmp",book:rb,unit:+rd,seg:i})};hd.append(cp)}).catch(()=>{tx.textContent="(no se pudo cargar)"});hd.append(g);return box}
   else{[bk,c,h]=p;if(bk==="OC"||(SAN[bk]&&CAT["h_SA_"+bk])){lab="שו״ע "+(bk==="OC"?"או״ח":SAN[bk])+" "+heNum(+c)+":"+heNum(+h);bk="h_SA_"+bk}
     else if(SAN[bk]){ext=true;lab="שו״ע "+SAN[bk]+" "+heNum(+c)+":"+heNum(+h);url="https://www.sefaria.org/Shulchan_Arukh,_"+SAU[bk]+"."+c+"."+h}
     else if(CAT[bk])lab="רמב״ם · "+CAT[bk].he+" "+heNum(+c)+":"+heNum(+h);else return null}
@@ -1175,7 +1225,7 @@ function keepPos(fn){const y=scrollY;const rc=document.querySelector(".dr");cons
   const restore=()=>{const k=window.__keepY;if(!k||Date.now()>k.until)return;if(Math.abs(scrollY-k.y)>4)scrollTo(0,k.y);const r2=document.querySelector(".dr");if(r2&&k.ry&&Math.abs(r2.scrollTop-k.ry)>4){r2.dataset.man="1";r2.dataset.mt=Date.now();r2.scrollTop=k.ry}};
   restore();requestAnimationFrame(restore);setTimeout(restore,120);setTimeout(restore,400);setTimeout(restore,900);setTimeout(restore,1800);setTimeout(restore,3000)}
 function drawText0(U,rd,id,u){try{window.__usig=unitSig()}catch(e){}drawTextCore(U,rd,id,u);addHaft(rd,id,u);if(curNameMode&&!hide["__rab"])sagesBox(rd)}
-function drawTextCore(U,rd,id,u){rd.innerHTML="";curTermMode=(isDaf(id)||["k_darkhei","k_chajes","k_sherira","k_rambam"].includes(id))?1:0;if(isDaf(id))LS("pinkas-lastg",id);sidePanel.extra=id.startsWith("t_")?[midComm(id,u,U),halComm(id,u,U,"B"),halComm(id,u,U,"U")].filter(Boolean):[halComm(id,u,U,"U"),halComm(id,u,U,"R"),halComm(id,u,U,"G"),halComm(id,u,U,"F"),halComm(id,u,U,"H"),halComm(id,u,U,"T"),smzComm(id,u),chnComm(id,u)].filter(Boolean);const b=CAT[id];curNameMode=(isDaf(id)||catOf(id)==="yer")?2:catOf(id)==="mishna"?1:0;curAnch=anchorMap(id,u);const vis=(U.c||[]).filter(c=>!hide[c[0]]);const inl=inlineMap(id,u);const cat=catOf(id);
+function drawTextCore(U,rd,id,u){rd.innerHTML="";curTermMode=(isDaf(id)||["k_darkhei","k_chajes","k_sherira","k_rambam"].includes(id))?1:0;if(isDaf(id))LS("pinkas-lastg",id);sidePanel.extra=id.startsWith("t_")?[midComm(id,u,U),halComm(id,u,U,"B"),halComm(id,u,U,"U")].filter(Boolean):[rifComm(id,u,U),halComm(id,u,U,"U"),halComm(id,u,U,"R"),halComm(id,u,U,"G"),halComm(id,u,U,"F"),halComm(id,u,U,"H"),halComm(id,u,U,"T"),smzComm(id,u),chnComm(id,u)].filter(Boolean);const b=CAT[id];curNameMode=(isDaf(id)||catOf(id)==="yer")?2:catOf(id)==="mishna"?1:0;curAnch=anchorMap(id,u);const vis=(U.c||[]).filter(c=>!hide[c[0]]);const inl=inlineMap(id,u);const cat=catOf(id);
   const daf=isDaf(id);function flow(from,to,lead,T){let p=el("p");for(let i=from;i<to;i++){const t=U.t[i];if(!t)continue;if(daf&&/^\s*(מתני[׳']|גמ[׳'])/.test(t)&&p.childNodes.length){T.append(p);p=el("p")}if(lead)p.append(lead(i));p.append(segSpan(i,t),document.createTextNode(" "));if(daf&&/:\s*$/.test(t)&&i<to-1){T.append(p);T.append(el("div","sug"));p=el("p");continue}
       if(inl[i]){T.append(p);T.append(inlBlock(inl[i]));p=el("p")}}if(p.childNodes.length)T.append(p)}
   const HN={};for(let i=0;i<U.t.length;i++)HN[heNum(i+1)]=[i,i+1];
