@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1c3faa"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="על כן נקוה לך">
-<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796580509"</script><script src="shim.js"></script><script src="sync.js"></script>
+<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796586130"</script><script src="shim.js"></script><script src="sync.js"></script>
 <title>על כן נקוה לך</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Noto+Serif+Hebrew:wght@400;500;700&family=David+Libre:wght@400;500;700&family=Noto+Sans+Hebrew:wght@400;500;600&family=Noto+Rashi+Hebrew:wght@400;600&display=swap">
@@ -738,14 +738,14 @@ function halTerms(q){q=(q||"").trim();if(!q)return [];if(/[א-ת]/.test(q))retur
   Object.keys(D).forEach(k=>{if(k!==n&&(n.length>=3&&(k.startsWith(n)||(" "+n+" ").includes(" "+k+" "))))out.push(D[k])});return [...new Set(out.map(hzN))]}
 let halQ="",halDeep=false;
 function vHalS(v){$("title").textContent="🔎 Buscador de הלכות";const wrap=el("div","hals");v.append(wrap);
-  const intro=el("p","tiny","Escribe un tema en español o en hebreo (Shabat, tefilín, ribit, lashón hará, אבלות, מוקצה…). Salen los temas como los ordenan el רמב״ם, el שולחן ערוך y la מנורת המאור, y, las הלכות que lo mencionan en el texto.");wrap.append(intro);
+  const intro=el("p","tiny","Escribe un tema en español o en hebreo (Shabat, tefilín, ribit, lashón hará, אבלות, מוקצה…). Salen los temas como los ordenan el רמב״ם y el שולחן ערוך, y todo lo que habla de eso en la גמרא, משנה, תוספתא, ירושלמי, רי״ף, רמב״ם, שולחן ערוך y מנורת המאור.");wrap.append(intro);
   const q=el("input","search");q.type="search";q.dir="auto";q.placeholder="¿Qué halajá buscas? ej. Shabat, carne y leche, ריבית…";q.value=halQ;wrap.append(q);
   const tr=el("div","tiny");tr.style.margin="4px 0 8px";wrap.append(tr);const res=el("div");wrap.append(res);
-  const rmb=Object.keys(CAT).filter(k=>k.startsWith("r_")).sort((a,b)=>(CAT[a].order||0)-(CAT[b].order||0));
+  const rmb=Object.keys(CAT).filter(k=>k.startsWith("r_")).sort((a,b)=>(CAT[a].o||CAT[a].order||0)-(CAT[b].o||CAT[b].order||0));const grpOf=k=>CAT[k].g||CAT[k].grp||"";
   const SAP=[["h_SA_OC","אורח חיים"],["h_SA_YD","יורה דעה"],["h_SA_EH","אבן העזר"],["h_SA_CM","חושן משפט"]];
   const chipR=k=>{const c=el("button","chip",CAT[k].he);c.type="button";c.onclick=()=>go({v:"book",book:k});return c};
   const chipS=(b,t)=>{const c=el("button","chip",t[0]+" · "+heNum(t[2])+(t[3]>t[2]?"–"+heNum(t[3]):""));c.type="button";c.title=t[1];c.onclick=()=>go({v:"unit",book:b,unit:t[2]});return c};
-  const browse=()=>{res.innerHTML="";res.append(el("div","gh","רמב״ם · משנה תורה"));const G=[...new Set(rmb.map(k=>CAT[k].grp))];G.forEach(g=>{const d=el("details","hgrp");const s=el("summary",null,"ספר "+g);d.append(s);const cc=el("div","chips");rmb.filter(k=>CAT[k].grp===g).forEach(k=>cc.append(chipR(k)));d.append(cc);res.append(d)});
+  const browse=()=>{res.innerHTML="";res.append(el("div","gh","רמב״ם · משנה תורה"));const G=[...new Set(rmb.map(grpOf))];G.forEach(g=>{const d=el("details","hgrp");const s=el("summary",null,"ספר "+g);d.append(s);const cc=el("div","chips");rmb.filter(k=>grpOf(k)===g).forEach(k=>cc.append(chipR(k)));d.append(cc);res.append(d)});
     res.append(el("div","gh","שולחן ערוך"));SAP.forEach(([b,n])=>{const d=el("details","hgrp");d.append(el("summary",null,n));const cc=el("div","chips");(SATOP[b]||[]).forEach(t=>cc.append(chipS(b,t)));d.append(cc);res.append(d)})};
   let tok=0;const run=async()=>{halQ=q.value;const my=++tok;await loadSATOP();if(my!==tok)return;const T=halTerms(q.value);tr.textContent=q.value.trim()&&!/[א-ת]/.test(q.value)?(T.length?"Busco en hebreo: "+T.map(t=>t.replace(/[כמנפצ]$/,c=>({"כ":"ך","מ":"ם","נ":"ן","פ":"ף","צ":"ץ"})[c])).join(" · "):"No conozco esa palabra en español; escríbela en hebreo (ej. מוקצה)."):"";
     if(!q.value.trim()){browse();return}res.innerHTML="";if(!T.length)return;const vy=x=>x.replace(/[וי]/g,"");const TV=T.map(t=>new RegExp(" [בהלמשכד]{0,3}"+vy(t).replace(/ /g," [בהלמשכד]{0,2}")+"[א-ת]{0,2} "));const TS=T.filter(t=>/(ימ|ות)$/.test(t)&&t.length>4).map(t=>new RegExp(" [בהלמשכד]{0,3}"+vy(t.replace(/(ימ|ות)$/,""))+"[א-ת]{0,2} "));const has=s=>{const n=vy(" "+hzN(s)+" ");return TV.some(t=>t.test(n))||TS.some(t=>t.test(n))};
@@ -755,17 +755,29 @@ function vHalS(v){$("title").textContent="🔎 Buscador de הלכות";const wra
     if(R.length){res.append(el("div","sec","רמב״ם"));const cc=el("div","chips");R.forEach(k=>{const c=chipR(k);c.prepend(el("span","mbk","רמב״ם"));cc.append(c)});res.append(cc)}
     if(S.length){res.append(el("div","sec","שולחן ערוך"));const cc=el("div","chips");S.forEach(([b,t])=>{const c=chipS(b,t);c.prepend(el("span","mbk",SAP.find(x=>x[0]===b)[1]));cc.append(c)});res.append(cc)}
     if(MT.length){res.append(el("div","sec","מנורת המאור"));const cc=el("div","chips");MT.forEach(([u,t])=>{const c=el("button","chip",t.replace(/^[א-ת]{1,2}; /,""));c.type="button";c.prepend(el("span","mbk","מנורה"));c.onclick=()=>go({v:"unit",book:"u_menorat",unit:u});cc.append(c)});res.append(cc)}
-    const db=el("button","btn",halDeep?"Buscando dentro del texto…":"🔎 Buscar también dentro del texto del רמב״ם y el שולחן ערוך");res.append(db);const dr=el("div");res.append(dr);
-    const deep=async()=>{halDeep=true;db.disabled=true;db.textContent="Buscando…";const ids=rmb.concat(SAP.map(x=>x[0]),CAT.u_menorat?["u_menorat"]:[]);const H={r:[],s:[],m:[]};let n=0;
-      for(const id of ids){if(my!==tok)return;let U;try{U=await loadBook(id)}catch(e){continue}n++;db.textContent="Buscando… "+Math.round(n*100/ids.length)+"%";
-        Object.keys(U).forEach(u=>{(U[u].t||[]).forEach((t,i)=>{if(!t)return;const nt=vy(" "+hzN(t)+" ");if(TV.some(x=>x.test(nt))){(id.startsWith("r_")?H.r:id==="u_menorat"?H.m:H.s).push([id,u,i,t])}})})}
+    const db=el("button","btn",halDeep?"Buscando dentro del texto…":"🔎 Buscar en todos los textos");res.append(db);const dr=el("div");res.append(dr);
+    const deep=async()=>{halDeep=true;db.disabled=true;const CORP=[["r","רמב״ם"],["sa","שולחן ערוך"],["u","מנורת המאור"],["m","משנה"],["tos","תוספתא"],["rif","רי״ף"],["g","גמרא בבלי"],["y","ירושלמי"]];
+      const tre=t=>{const fin={"כ":"[כך]","מ":"[מם]","נ":"[נן]","פ":"[פף]","צ":"[צץ]"};const w=t.replace(/[וי]/g,"").split("").map(c=>c===" "?"[^א-ת]+[בהלמשכדו]{0,3}":(fin[c]||c)+"[וי]*").join("");return new RegExp("(^|[^א-ת])[בהלמשכדו]{0,3}[וי]*"+w+"[א-ת]{0,3}(?![א-ת])")};
+      const RX=T.map(tre);const H={};let n=0;
+      for(const [ck,cn] of CORP){if(my!==tok)return;db.textContent="Buscando en "+cn+"… ("+(++n)+"/"+CORP.length+")";let txt;
+        try{const r=await fetch("texts/srch_"+ck+".txt");const b64=(await r.text()).trim();const bin=atob(b64);const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);txt=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).text()}catch(e){continue}
+        const L=[];let p=0;while(p<txt.length){let q=txt.indexOf("\n",p);if(q<0)q=txt.length;const line=txt.slice(p,q);p=q+1;const a=line.indexOf("\t"),b=line.indexOf("\t",a+1),c=line.indexOf("\t",b+1);const t=line.slice(c+1);if(RX.some(r=>r.test(t)))L.push([line.slice(0,a),line.slice(a+1,b),+line.slice(b+1,c),t])}
+        txt=null;H[ck]=L;await new Promise(r=>setTimeout(r,0))}
       if(my!==tok)return;db.remove();dr.innerHTML="";
-      const agR={},agS={};H.r.forEach(([id])=>agR[id]=(agR[id]||0)+1);H.s.forEach(([id,u])=>{const t=(SATOP[id]||[]).find(x=>+u>=x[2]&&+u<=x[3]);if(t){const k=id+"|"+t[2];agS[k]=agS[k]||[id,t,0];agS[k][2]++}});
-      const tr2=Object.keys(agR).sort((a,b)=>agR[b]-agR[a]).slice(0,8),ts2=Object.values(agS).sort((a,b)=>b[2]-a[2]).slice(0,8);
-      const agM={};H.m.forEach(([,u])=>agM[u]=(agM[u]||0)+1);const tm2=Object.keys(agM).sort((a,b)=>agM[b]-agM[a]).slice(0,6);if(tr2.length||ts2.length||tm2.length){dr.append(el("div","gh","Dónde más se habla de esto"));const cc=el("div","chips");tm2.forEach(u=>{const MB=CAT.u_menorat;const c=el("button","chip",((MB.titles||[])[MB.units.indexOf(+u)]||"").replace(/^[א-ת]{1,2}; /,"")+" ("+agM[u]+")");c.type="button";c.prepend(el("span","mbk","מנורה"));c.onclick=()=>go({v:"unit",book:"u_menorat",unit:+u});cc.append(c)});tr2.forEach(k=>{const c=chipR(k);c.prepend(el("span","mbk","רמב״ם"));c.append(el("span","tiny"," ("+agR[k]+")"));cc.append(c)});ts2.forEach(([b,t,n])=>{const c=chipS(b,t);c.prepend(el("span","mbk",SAP.find(x=>x[0]===b)[1]));c.append(el("span","tiny"," ("+n+")"));cc.append(c)});dr.append(cc)}[["r","רמב״ם",H.r],["s","שולחן ערוך",H.s],["m","מנורת המאור",H.m]].forEach(([k,n,L])=>{dr.append(el("div","sec",n+" · "+L.length+" הלכות"));
-        L.slice(0,60).forEach(([id,u,i,t])=>{const b=el("button","bkit");b.type="button";const nm=id==="u_menorat"?"מנורת המאור · "+((CAT.u_menorat.titles||[])[CAT.u_menorat.units.indexOf(+u)]||"").replace(/^[א-ת]{1,2}; /,"")+" · פסקה "+heNum(i+1):id.startsWith("r_")?CAT[id].he+" "+heNum(+u)+":"+heNum(i+1):"שו״ע "+SAP.find(x=>x[0]===id)[1]+" "+heNum(+u)+":"+heNum(i+1);
-          const nt=hzN(t);let p=-1;T.forEach(x=>{const j=nt.indexOf(x);if(j>=0&&(p<0||j<p))p=j});const plain=t.normalize("NFD").replace(/[֑-ׇ]/g,"");const sn=(p>70?"…":"")+plain.slice(Math.max(0,p-70),Math.max(0,p-70)+220)+"…";
-          b.append(el("div","bkt",nm),el("div","bkx",sn));b.onclick=()=>go({v:"unit",book:id,unit:+u,seg:i});dr.append(b)});if(L.length>60)dr.append(el("p","tiny","Hay más; escribe algo más específico."))});halDeep=false};
+      const nmBook=id=>id.startsWith("h_SA_")?"שו״ע "+(SAP.find(x=>x[0]===id)||["",""])[1]:(CAT[id]?CAT[id].he:id);
+      const sum=el("div","chips");CORP.forEach(([ck,cn])=>{const L=H[ck]||[];if(!L.length)return;const c=el("button","chip",cn+" ("+L.length+")");c.type="button";c.onclick=()=>{const t=document.getElementById("hs_"+ck);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})};sum.append(c)});dr.append(el("div","gh","Todo lo que habla de esto"),sum);
+      const agR={},agS={};(H.r||[]).forEach(([id])=>agR[id]=(agR[id]||0)+1);(H.sa||[]).forEach(([id,u])=>{const t=(SATOP[id]||[]).find(x=>+u>=x[2]&&+u<=x[3]);if(t){const k=id+"|"+t[2];agS[k]=agS[k]||[id,t,0];agS[k][2]++}});
+      const tr2=Object.keys(agR).sort((a,b)=>agR[b]-agR[a]).slice(0,6),ts2=Object.values(agS).sort((a,b)=>b[2]-a[2]).slice(0,6);
+      if(tr2.length||ts2.length){dr.append(el("div","sec","Los temas donde más aparece"));const cc=el("div","chips");tr2.forEach(k=>{const c=chipR(k);c.prepend(el("span","mbk","רמב״ם"));c.append(el("span","tiny"," ("+agR[k]+")"));cc.append(c)});ts2.forEach(([b,t,n])=>{const c=chipS(b,t);c.prepend(el("span","mbk",SAP.find(x=>x[0]===b)[1]));c.append(el("span","tiny"," ("+n+")"));cc.append(c)});dr.append(cc)}
+      CORP.forEach(([ck,cn])=>{const L=H[ck]||[];if(!L.length)return;const sec=el("div","gh",cn+" · "+L.length);sec.id="hs_"+ck;dr.append(sec);
+        let fb=null,lim=15;const box=el("div");
+        const byB={};L.forEach(x=>byB[x[0]]=(byB[x[0]]||0)+1);const bb=Object.keys(byB).sort((a,b)=>byB[b]-byB[a]);if(bb.length>1){const cc=el("div","chips");bb.slice(0,12).forEach(id=>{const c=el("button","chip",nmBook(id)+" ("+byB[id]+")");c.type="button";c.onclick=()=>{fb=fb===id?null:id;lim=15;cc.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c&&!!fb));draw()};cc.append(c)});dr.append(cc)}
+        dr.append(box);const draw=()=>{box.innerHTML="";const LL=fb?L.filter(x=>x[0]===fb):L;LL.slice(0,lim).forEach(([id,u,i,t])=>{const b=el("button","bkit");b.type="button";
+          const nm=id==="u_menorat"?"מנורת המאור · "+((CAT.u_menorat.titles||[])[(CAT.u_menorat.units||[]).indexOf(+u)]||"").replace(/^[א-ת]{1,2}; /,"")+" · "+heNum(i+1):nmBook(id)+" "+(id.startsWith("g_")||id.startsWith("rif_")?"דף "+heNum(+u):heNum(+u)+":"+heNum(i+1));
+          let p=-1;RX.forEach(r=>{const m=r.exec(t);if(m&&(p<0||m.index<p))p=m.index});const sn=(p>70?"…":"")+t.slice(Math.max(0,p-70),Math.max(0,p-70)+230)+"…";
+          b.append(el("div","bkt",nm),el("div","bkx",sn));b.onclick=()=>go({v:"unit",book:id,unit:+u,seg:i});box.append(b)});
+          if(LL.length>lim){const m=el("button","btn","Ver más ("+(LL.length-lim)+")");m.onclick=()=>{lim+=30;draw()};box.append(m)}};draw()});
+      if(!CORP.some(([ck])=>(H[ck]||[]).length))dr.append(el("p","tiny","No encontré nada en los textos."));halDeep=false};
     db.onclick=deep;setTimeout(()=>{if(my===tok)deep()},500)};
   let tm=null;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(run,350)};run();setTimeout(()=>q.focus(),50)}
 
