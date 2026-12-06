@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1c3faa"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="על כן נקוה לך">
-<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796579446"</script><script src="shim.js"></script><script src="sync.js"></script>
+<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796580411"</script><script src="shim.js"></script><script src="sync.js"></script>
 <title>על כן נקוה לך</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Noto+Serif+Hebrew:wght@400;500;700&family=David+Libre:wght@400;500;700&family=Noto+Sans+Hebrew:wght@400;500;600&family=Noto+Rashi+Hebrew:wght@400;600&display=swap">
@@ -65,6 +65,7 @@ mark.dhm{background:rgba(255,196,0,.32);color:inherit;border-radius:3px;box-shad
 .retbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;direction:ltr;background:var(--bar);border:1px solid var(--line,#ddd);border-radius:10px;padding:8px 12px;margin:10px 0}.retbar .btn{font-weight:600}
 .mbs{font-weight:700;color:var(--blue);margin:10px 0 4px;border-bottom:1px solid var(--line,#ddd);padding-bottom:2px}.mbx .mbs:first-child{margin-top:0}
 .hals .search{width:100%;font-size:18px}.hgrp summary{cursor:pointer;font-weight:600;padding:6px 0}.hals .chip .mbk{margin-inline-end:4px}
+.onebox{border:2px solid var(--blue);border-radius:12px;padding:10px 12px;margin:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;direction:ltr;text-align:left}.onebox b{color:var(--blue)}
 .mbx{border:1px solid var(--line);border-radius:10px;padding:8px;margin:0 0 10px}.mbh{font-size:14px;margin-bottom:4px}.mbk{display:inline-block;font-size:11px;background:var(--line);border-radius:6px;padding:0 6px;margin-inline-end:6px}
 .gdf{font-family:var(--text);font-size:calc(var(--fs) * .9);line-height:1.9;direction:rtl;text-align:right;margin-top:6px;padding:8px;border-radius:8px;background:var(--bar)}.gdf del{color:#c0392b;text-decoration:line-through;opacity:.8}.gdf ins{color:#1e8449;text-decoration:none;border-bottom:2px solid #1e8449}
 .bks{margin:10px 0 14px}.bkc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;direction:rtl}.bkc .chip.on{border-color:var(--blue);color:var(--blue);background:var(--bar)}.bkh{display:block;font-size:14px;margin:6px 0}.bkr{display:flex;flex-direction:column;gap:8px}.bkit{text-align:right;direction:rtl;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);cursor:pointer;font:inherit}.bkt{font-weight:600;color:var(--blue);font-size:14px}.bkx{font-family:var(--text);font-size:16px;line-height:1.6;margin-top:3px}
@@ -703,6 +704,9 @@ function vHome(v){
   let tot=0;Object.keys(progress).forEach(id=>{if(CAT[id])tot+=doneCount(id)});
   const s=el("div","stats");[[tot,"Partes estudiadas",{v:"studied"}],[notes.length+journal.length,"Apuntes",{v:"notes"}],[words.length,"Palabras",{v:"words"}],[streak(),"Racha · Estadísticas",{v:"activity"}]].forEach(([n,l,to])=>{const c=el("button","st");c.type="button";c.append(el("b",null,String(n)),el("span",null,l),el("i",null,"Ver ›"));c.onclick=()=>go(to);s.append(c)});v.append(s);
   if(!ready){v.append(el("div","loading","Cargando…"));return}
+  if(!window.__STANDALONE){const bx=el("div","onebox");bx.append(el("b",null,"Usa una sola app: "),document.createTextNode("esta copia dentro de Claude guarda tus apuntes aparte. La app principal (celular y compu, siempre al día y sincronizada) es la de GitHub."));
+    const a=el("a","btn","Abrir mi app ↗");a.href="https://velnecave.github.io/Alkenekave/";a.target="_blank";a.rel="noopener";bx.append(a);
+    if(docs.length&&downloads){const b=el("button","btn","Pasar lo que escribí aquí a la app");b.onclick=async()=>{await exportBackup();toast("Ahora abre la app → Inicio → «Cargar un respaldo» y elige el archivo.")};bx.append(b)}v.append(bx)}
   v.append(el("div","gh","ספרייה"));const m=el("ul","rows");
   m.append(row("🔎 Buscador de הלכות","Busca un tema (español o hebreo) en el רמב״ם y el שולחן ערוך",null,()=>go({v:"halsearch"})));
   m.append(row("לימוד יומי",null,null,()=>go({v:"daily"})));
@@ -1003,6 +1007,11 @@ function vRcmp(v,s){const id=s.book,u=+s.unit,b=CAT[id];if(!b){back();return}$("
   })}
 
 
+const SHY={},shyP={};function loadSHY(id){if(!shyP[id])shyP[id]=fetch("data/shy/"+id+".json").then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{SHY[id]=j;return j});return shyP[id]}
+const SHY_BOOKS=["rif_Berakhot"];
+function shyComm(id,u,U){if(!SHY_BOOKS.includes(id)||!SHY[id])return null;const L=SHY[id][String(u)];if(!L||!L.length)return null;const out=[];
+  L.forEach(([i,dh,t])=>{if(i>=U.t.length)return;out.push([i,()=>{const b=el("div","xb");const h=el("div","xh");h.append(el("b",null,dh+" "));b.append(h);const p=el("div","tx he",t);p.dir="rtl";b.append(p);return b}])});
+  if(!out.length)return null;out.unshift([out[0][0],()=>{const d=el("div","tiny","שביל הישר sobre el רי״ף — פרק מאימתי, sacado de las fotos que mandaste (lectura automática: puede haber letras mal leídas).");d.dir="ltr";d.style.textAlign="left";return d}]);return ["שביל הישר",out]}
 let MTR=null,mtrP=null;function loadMTR(){if(!mtrP)mtrP=fetch("data/mmtr.json").then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{MTR=j;return j});return mtrP}
 function mtrComm(id,u,U){if(id!=="u_menorat"||!MTR)return null;const out=[];U.t.forEach((t,i)=>{const e=MTR[u+"|"+(i+1)];if(!e)return;
   const ok=["tur","rosh"].map(k=>e[k]&&[k,e[k],mbDiff(t,e[k][2])]).filter(x=>x&&x[2]&&x[2].same>=6);if(!ok.length)return;
@@ -1350,6 +1359,7 @@ function drawText(U,rd,id,u){drawText0(U,rd,id,u);
   if(PRS.some(r=>r[1]===id)&&!SMZ){loadSMZ().then(()=>{const st=cur();if(rd.isConnected&&st.book===id&&+st.unit===+u&&smzComm(id,u))keepPos(()=>drawText0(U,rd,id,u))})}
   if(/^(m_|g_|rif_|u_|h_SA_|r_|t_)/.test(id)&&XREF[id]===undefined){XREF[id]=null;loadXB(id.startsWith("h_SA")?"h":id.split("_")[0]).then(B=>{XREF[id]=(B&&B[id])||{};const st=cur();if(rd.isConnected&&st.book===id&&+st.unit===+u&&(halComm(id,u,U,id.startsWith("t_")?"B":"H")||halComm(id,u,U,"U")||halComm(id,u,U,"T")||halComm(id,u,U,"F")||halComm(id,u,U,"G")||halComm(id,u,U,"R")))keepPos(()=>drawText0(U,rd,id,u))})}
   {const k=id.startsWith("g_")?"fwd":/^(m_|tos_|y_)/.test(id)?"rev":null;if(k&&!(k==="fwd"?MBF:(MBR&&MBH&&(MBY||!id.startsWith("y_"))))){Promise.all(k==="fwd"?[loadMB(k)]:[loadMB(k),loadMB("hal")].concat(id.startsWith("y_")?[loadMB("yf")]:[])).then(()=>{const st=cur();if(rd.isConnected&&st.book===id&&+st.unit===+u&&mbComm(id,u,U))keepPos(()=>drawText0(U,rd,id,u))})}}
+  if(SHY_BOOKS.includes(id)&&!SHY[id]){loadSHY(id).then(()=>{const st=cur();if(rd.isConnected&&st.book===id&&+st.unit===+u&&shyComm(id,u,U))keepPos(()=>drawText0(U,rd,id,u))})}
   if(id==="u_menorat"&&!MTR){loadMTR().then(()=>{const st=cur();if(rd.isConnected&&st.book===id&&+st.unit===+u&&mtrComm(id,u,U))keepPos(()=>drawText0(U,rd,id,u))})}
   if((id==="u_menorat"||id.startsWith("g_"))&&!MMG){loadMMG().then(()=>{const st=cur();if(rd.isConnected&&st.book===id&&+st.unit===+u&&mmgComm(id,u,U))keepPos(()=>drawText0(U,rd,id,u))})}
   if(id.startsWith("t_")&&STZD[id+"|"+u]===undefined){STZD[id+"|"+u]=null;stzLoad(id,u).then(t=>{STZD[id+"|"+u]=t;const st=cur();if(rd.isConnected&&st.book===id&&+st.unit===+u&&stzComm(id,u,U))keepPos(()=>drawText0(U,rd,id,u))})}
@@ -1385,7 +1395,7 @@ function keepPos(fn){const y=scrollY;const rc=document.querySelector(".dr");cons
   const restore=()=>{const k=window.__keepY;if(!k||Date.now()>k.until)return;if(Math.abs(scrollY-k.y)>4)scrollTo(0,k.y);const r2=document.querySelector(".dr");if(r2&&k.ry&&Math.abs(r2.scrollTop-k.ry)>4){r2.dataset.man="1";r2.dataset.mt=Date.now();r2.scrollTop=k.ry}};
   restore();requestAnimationFrame(restore);setTimeout(restore,120);setTimeout(restore,400);setTimeout(restore,900);setTimeout(restore,1800);setTimeout(restore,3000)}
 function drawText0(U,rd,id,u){if(punct==="s"&&id.startsWith("g_")&&!PUNC[id+"|"+u+"|v"])puncLoad(id,u).then(ok=>{const st=cur();if(ok&&rd.isConnected&&st.book===id&&+st.unit===+u)keepPos(()=>drawText0(U,rd,id,u))});try{window.__usig=unitSig()}catch(e){}drawTextCore(U,rd,id,u);addHaft(rd,id,u);if(curNameMode&&!hide["__rab"])sagesBox(rd)}
-function drawTextCore(U,rd,id,u){rd.innerHTML="";curTermMode=(isDaf(id)||["k_darkhei","k_chajes","k_sherira","k_rambam"].includes(id))?1:0;if(isDaf(id))LS("pinkas-lastg",id);sidePanel.extra=id.startsWith("t_")?[mineComm(id,u,U),stzComm(id,u,U),trnComm(id,u,U),midComm(id,u,U),halComm(id,u,U,"B"),halComm(id,u,U,"U")].filter(Boolean):[mineComm(id,u,U),rifComm(id,u,U),ymbComm(id,u,U),yhalComm(id,u,U),mbComm(id,u,U),mmgComm(id,u,U),mtrComm(id,u,U),halComm(id,u,U,"U"),halComm(id,u,U,"R"),halComm(id,u,U,"G"),halComm(id,u,U,"F"),halComm(id,u,U,"H"),halComm(id,u,U,"T"),smzComm(id,u),chnComm(id,u)].filter(Boolean);const b=CAT[id];curNameMode=(isDaf(id)||catOf(id)==="yer")?2:catOf(id)==="mishna"?1:0;curAnch=anchorMap(id,u);const vis=(U.c||[]).filter(c=>!hide[c[0]]);const inl=inlineMap(id,u);const cat=catOf(id);
+function drawTextCore(U,rd,id,u){rd.innerHTML="";curTermMode=(isDaf(id)||["k_darkhei","k_chajes","k_sherira","k_rambam"].includes(id))?1:0;if(isDaf(id))LS("pinkas-lastg",id);sidePanel.extra=id.startsWith("t_")?[mineComm(id,u,U),stzComm(id,u,U),trnComm(id,u,U),midComm(id,u,U),halComm(id,u,U,"B"),halComm(id,u,U,"U")].filter(Boolean):[mineComm(id,u,U),shyComm(id,u,U),rifComm(id,u,U),ymbComm(id,u,U),yhalComm(id,u,U),mbComm(id,u,U),mmgComm(id,u,U),mtrComm(id,u,U),halComm(id,u,U,"U"),halComm(id,u,U,"R"),halComm(id,u,U,"G"),halComm(id,u,U,"F"),halComm(id,u,U,"H"),halComm(id,u,U,"T"),smzComm(id,u),chnComm(id,u)].filter(Boolean);const b=CAT[id];curNameMode=(isDaf(id)||catOf(id)==="yer")?2:catOf(id)==="mishna"?1:0;curAnch=anchorMap(id,u);const vis=(U.c||[]).filter(c=>!hide[c[0]]);const inl=inlineMap(id,u);const cat=catOf(id);
   const daf=isDaf(id);function flow(from,to,lead,T){let p=el("p");for(let i=from;i<to;i++){const t=U.t[i];if(!t)continue;if(daf&&/^\s*(מתני[׳']|גמ[׳'])/.test(t)&&p.childNodes.length){T.append(p);p=el("p")}if(lead)p.append(lead(i));p.append(segSpan(i,t),document.createTextNode(" "));if(daf&&/:\s*$/.test(t)&&i<to-1){T.append(p);T.append(el("div","sug"));p=el("p");continue}
       if(inl[i]){T.append(p);T.append(inlBlock(inl[i]));p=el("p")}}if(p.childNodes.length)T.append(p)}
   const HN={};for(let i=0;i<U.t.length;i++)HN[heNum(i+1)]=[i,i+1];
