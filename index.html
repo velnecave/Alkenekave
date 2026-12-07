@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1c3faa"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="על כן נקוה לך">
-<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796586130"</script><script src="shim.js"></script><script src="sync.js"></script>
+<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1796652350"</script><script src="shim.js"></script><script src="sync.js"></script>
 <title>על כן נקוה לך</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Noto+Serif+Hebrew:wght@400;500;700&family=David+Libre:wght@400;500;700&family=Noto+Sans+Hebrew:wght@400;500;600&family=Noto+Rashi+Hebrew:wght@400;600&display=swap">
@@ -66,6 +66,7 @@ mark.dhm{background:rgba(255,196,0,.32);color:inherit;border-radius:3px;box-shad
 .mbs{font-weight:700;color:var(--blue);margin:10px 0 4px;border-bottom:1px solid var(--line,#ddd);padding-bottom:2px}.mbx .mbs:first-child{margin-top:0}
 .hals .search{width:100%;font-size:18px}.hgrp summary{cursor:pointer;font-weight:600;padding:6px 0}.hals .chip .mbk{margin-inline-end:4px}
 .onebox{border:2px solid var(--blue);border-radius:12px;padding:10px 12px;margin:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;direction:ltr;text-align:left}.onebox b{color:var(--blue)}
+.sgbox{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.sgk{display:inline-flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line,#ddd);border-radius:10px;padding:4px 9px;background:#fff;cursor:pointer;text-align:right;font:inherit;color:inherit}.sgk b{font-size:15px}.sgk small{font-size:11px;color:#555}.sgz{border-color:#999;background:#f2f2f2}.sgt{border-color:#3a8a4a;background:#eef7ef}.sgi{border-color:#2c5fb3;background:#eef3fb}.sgb{border-color:#c07a1c;background:#fbf3e8}.sgx{background:#fafafa}.sgdot{font-size:12px;padding:2px 8px;border-radius:9px;border:1px solid}.sgleg{margin-bottom:6px}.sgcard{border:1px solid var(--line,#ddd);border-radius:12px;padding:8px 10px;margin:8px 0}.sgch{margin-bottom:4px}
 .mbx{border:1px solid var(--line);border-radius:10px;padding:8px;margin:0 0 10px}.mbh{font-size:14px;margin-bottom:4px}.mbk{display:inline-block;font-size:11px;background:var(--line);border-radius:6px;padding:0 6px;margin-inline-end:6px}
 .gdf{font-family:var(--text);font-size:calc(var(--fs) * .9);line-height:1.9;direction:rtl;text-align:right;margin-top:6px;padding:8px;border-radius:8px;background:var(--bar)}.gdf del{color:#c0392b;text-decoration:line-through;opacity:.8}.gdf ins{color:#1e8449;text-decoration:none;border-bottom:2px solid #1e8449}
 .bks{margin:10px 0 14px}.bkc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;direction:rtl}.bkc .chip.on{border-color:var(--blue);color:var(--blue);background:var(--bar)}.bkh{display:block;font-size:14px;margin:6px 0}.bkr{display:flex;flex-direction:column;gap:8px}.bkit{text-align:right;direction:rtl;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);cursor:pointer;font:inherit}.bkt{font-weight:600;color:var(--blue);font-size:14px}.bkx{font-family:var(--text);font-size:16px;line-height:1.6;margin-top:3px}
@@ -1024,6 +1025,42 @@ const SHY_BOOKS=["rif_Berakhot"];
 function shyComm(id,u,U){if(!SHY_BOOKS.includes(id)||!SHY[id])return null;const L=SHY[id][String(u)];if(!L||!L.length)return null;const out=[];
   L.forEach(([i,dh,t])=>{if(i>=U.t.length)return;out.push([i,()=>{const b=el("div","xb");const h=el("div","xh");h.append(el("b",null,dh+" "));b.append(h);const p=el("div","tx he",t);p.dir="rtl";b.append(p);return b}])});
   if(!out.length)return null;out.unshift([out[0][0],()=>{const d=el("div","tiny","שביל הישר sobre el רי״ף — פרק מאימתי, sacado de las fotos que mandaste (lectura automática: puede haber letras mal leídas).");d.dir="ltr";d.style.textAlign="left";return d}]);return ["שביל הישר",out]}
+/* ---------- חכמים en cada pedazo ---------- */
+const GYRS={Z1:"‎~170 a.e.c.",Z2:"‎~130 a.e.c.",Z3:"‎~90 a.e.c.",Z4:"‎~60 a.e.c.",Z5:"‎~30 a.e.c.–10",T1:"10–80",T2:"80–110",T3:"110–135",T4:"135–170",T5:"170–200",TA:"200–220",A1:"220–250",A2:"250–290",A3:"290–320",A4:"320–350",A5:"350–375",A6:"375–425",A7:"425–460",A8:"460–500"};
+const genShort=p=>{const g=p&&p.gen;if(!g)return "";if(g==="TA")return "בין תנאים לאמוראים";const n=heNumG(+g.slice(1)||0);return g[0]==="Z"?"זוגות · "+n:g[0]==="T"?"תנא · דור "+n:"אמורא · דור "+n+(p.pl==="EI"?" · א״י":p.pl==="B"?" · בבל":"")};
+const genCls=p=>{const g=(p&&p.gen)||"";return g[0]==="Z"?"sgz":g[0]==="T"||g==="TA"?"sgt":g[0]==="A"?(p.pl==="EI"?"sgi":"sgb"):"sgx"};
+let SNM=null;
+function sageIndex(){if(SNM)return SNM;const nk=s=>(s||"").replace(/‎/g,"").replace(/^(רבן|רבי|רב|מר)\s+/,"").replace(/\s+בר\s+/g," בן ").replace(/\s+/g," ").trim();
+  const full={};Object.values(PEOPLE).forEach(p=>{full[nk(p.he)]=p.id;(p.al||[]).forEach(a=>{if(typeof a==="string")full[nk(a)]=full[nk(a)]||p.id})});
+  const byName=n=>{const k=nk(n);return full[k]||null};
+  const D=(t,n)=>[t,byName(n)];
+  const T={"רבי":{"יוחנן":"יוחנן בן נפחא","אלעזר":"אלעזר בן פדת","יהודה":"יהודה ברבי אילעאי","מאיר":"מאיר","שמעון":"שמעון בר יוחאי","יוסי":"יוסי בן חלפתא","אליעזר":"אליעזר בן הורקנוס","יהושע":"יהושע בן חנניה","עקיבא":"עקיבא","טרפון":"טרפון","ישמעאל":"ישמעאל בן אלישע","נחמיה":"נחמיה","חייא":"חייא","חנינא":"חנינא בר חמא","אבהו":"אבהו","זירא":"זירא","אמי":"אמי","אסי":"אסי","ירמיה":"ירמיהו","יונה":"יונה","יונתן":"יונתן","יצחק":"יצחק נפחא","נתן":"נתן הבבלי","אלעזר בן עזריה":"אלעזר בן עזריה"},
+    "רבן":{"גמליאל":"גמליאל דיבנה","יוחנן":"יוחנן בן זכאי","שמעון":"שמעון בן גמליאל"},
+    "רב":{"הונא":"הונא","יהודה":"יהודה בן יחזקאל","חסדא":"חסדא","ששת":"ששת","נחמן":"נחמן בן יעקב","יוסף":"יוסף בן הייא","פפא":"פפא","אשי":"אשי","כהנא":"כהנא","זביד":"זביד","אחא":"אחא","המנונא":"המנונא","גידל":"גידל","דימי":"דימי","יצחק":"יצחק בן נחמן","אדא":"אדא בן אהבה","ירמיה":"ירמיה בן אבא","משרשיא":"משרשיא","פפי":"פפאי","חמא":"חמא","עמרם":null,"ספרא":null,"מתנה":"מתנא"}};
+  const ABR={"ר״ל":"שמעון בן לקיש","רשב״ג":"שמעון בן גמליאל","ריב״ל":"יהושע בן לוי","רשב״י":"שמעון בר יוחאי","ראב״ע":"אלעזר בן עזריה","ר״ע":"עקיבא","ר״מ":"מאיר","ר״ש":"שמעון בר יוחאי","ר״א":"אליעזר בן הורקנוס","ר״ג":"גמליאל דיבנה","ריו״ח":"יוחנן בן נפחא","ר״י":"יהודה ברבי אילעאי","ר״נ":"נחמן בן יעקב","ר״ה":"הונא","ר״ח":"חייא","ריב״ז":"יוחנן בן זכאי","רשב״א":"שמעון בן אלעזר"};
+  const BARE={"אביי":"אביי","רבא":"רבא","רבה":"רבה בן נחמני","רבינא":"רבינא","שמואל":"שמואל","עולא":"עולא","רבין":"רבין","אמימר":"אמימר","רפרם":"רפרם","ריש לקיש":"שמעון בן לקיש","רב":"רב","בר קפרא":"בר קפרא","מר זוטרא":"זוטרא","מר עוקבא":"עוקבא","רמי בר חמא":"רמי בן חמא","רבה בר בר חנה":"רבה בן בר חנה","לוי":"לוי","הלל":"הלל הזקן","שמאי":"שמאי","זעירי":null};
+  const tl={};Object.keys(T).forEach(t=>{tl[t]={};Object.keys(T[t]).forEach(n=>{if(T[t][n])tl[t][n]=byName(T[t][n])})});
+  const ab={};Object.keys(ABR).forEach(k=>ab[k]=byName(ABR[k]));const br={};Object.keys(BARE).forEach(k=>{if(BARE[k])br[k]=byName(BARE[k])});
+  const multi=Object.keys(full).filter(k=>k.split(" ").length>=3&&k.length>8).sort((a,b)=>b.length-a.length).map(k=>[k,full[k]]);
+  SNM={byName,tl,ab,br,multi};return SNM}
+function sagesIn(t){const S=sageIndex();t=(t||"").normalize("NFD").replace(/[֑-ׇ]/g,"").normalize("NFC").replace(/["']/g,c=>c==='"'?"״":"׳");const out=[];const add=id=>{if(id&&PEOPLE[id]&&!out.includes(id))out.push(id)};
+  Object.keys(S.ab).forEach(k=>{if(new RegExp("(^|[^א-ת])"+k.replace("״","״")+"(?![א-ת])").test(t))add(S.ab[k])});
+  const re=/(?:^|[^א-ת])(א״ר|ר׳|רבי|רבן|רב|מר)\s+([א-ת]+)(?:\s+(?:בן|בר|ברבי)\s+([א-ת]+))?/g;let m;
+  while((m=re.exec(t))){const pre=m[1],n1=m[2];if(/^(רב|רבי|רבן|ר׳|מר|אמר|א״ר)$/.test(n1)){re.lastIndex=m.index+m[0].indexOf(n1);continue}
+    const full=m[3]?n1+" בן "+m[3]:null;let id=full&&S.byName(full);
+    if(!id){const title=pre==="רב"?"רב":pre==="רבן"?"רבן":pre==="מר"?"רב":"רבי";id=(S.tl[title]||{})[n1]||null}
+    if(!id&&n1.length>2&&pre!=="מר")id=S.byName(n1);add(id)}
+  const tb=" "+t.replace(/[^א-ת׳״ ]/g," ").replace(/\s+בר\s+/g," בן ").replace(/\s+/g," ")+" ";S.multi.forEach(([k,id])=>{if(tb.includes(" "+k+" "))add(id)});
+  Object.keys(S.br).forEach(k=>{const rx=k==="רב"?/(^|[^א-ת])(אמר רב|רב אמר|דרב|ורב|לרב|כרב)(?![א-ת]|\s+[א-ת]{2,}\s+(בר|בן))/:new RegExp("(^|[^א-תד])"+k+"(?![א-ת])");if(rx.test(t))add(S.br[k])});
+  return out}
+function sageChip(id){const p=PEOPLE[id];const c=el("button","sgk "+genCls(p));c.type="button";c.append(el("b",null,(p.he||"").replace(/‎/g,"")),el("small",null,genShort(p)));c.onclick=e=>{e.stopPropagation();openSage(p.he,p.id)};return c}
+function sagesComm(id,u,U){if(!/^(g_|m_|y_|tos_|rif_)/.test(id)||!PEOPLE)return null;const out=[];const seen=new Set();
+  U.t.forEach((t,i)=>{const L=sagesIn(t);if(!L.length)return;out.push([i,()=>{const box=el("div","sgbox");L.forEach(x=>box.append(sageChip(x)));return box}]);L.forEach(x=>seen.add(x))});
+  if(!out.length)return null;out.unshift([out[0][0],()=>{const d=el("div","sgleg");d.append(el("div","tiny","Quién habla en cada pedazo y de qué época es. Toca un nombre para ver su historia, maestros y alumnos."));
+    const lg=el("div","sgbox");[["sgz","זוגות"],["sgt","תנאים (hasta ~220)"],["sgi","אמוראים · ארץ ישראל"],["sgb","אמוראים · בבל"]].forEach(([c,n])=>lg.append(el("span","sgdot "+c,n)));d.append(lg);
+    const ord=[...seen].sort((a,b)=>{const k=p=>{const g=(PEOPLE[p].gen)||"X9";return ({Z:0,T:1,A:2}[g[0]]??3)*10+(g==="TA"?7:+g.slice(1)||0)};return k(a)-k(b)});
+    const all=el("div","sgbox");all.append(el("span","tiny","En esta página: "));ord.forEach(x=>all.append(sageChip(x)));d.append(all);return d}]);return ["👥 חכמים",out]}
+
 let MTR=null,mtrP=null;function loadMTR(){if(!mtrP)mtrP=fetch("data/mmtr.json").then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{MTR=j;return j});return mtrP}
 function mtrComm(id,u,U){if(id!=="u_menorat"||!MTR)return null;const out=[];U.t.forEach((t,i)=>{const e=MTR[u+"|"+(i+1)];if(!e)return;
   const ok=["tur","rosh"].map(k=>e[k]&&[k,e[k],mbDiff(t,e[k][2])]).filter(x=>x&&x[2]&&x[2].same>=6);if(!ok.length)return;
@@ -1371,6 +1408,7 @@ function drawText(U,rd,id,u){drawText0(U,rd,id,u);
   if(PRS.some(r=>r[1]===id)&&!SMZ){loadSMZ().then(()=>{const st=cur();if(rd.isConnected&&st.book===id&&+st.unit===+u&&smzComm(id,u))keepPos(()=>drawText0(U,rd,id,u))})}
   if(/^(m_|g_|rif_|u_|h_SA_|r_|t_)/.test(id)&&XREF[id]===undefined){XREF[id]=null;loadXB(id.startsWith("h_SA")?"h":id.split("_")[0]).then(B=>{XREF[id]=(B&&B[id])||{};const st=cur();if(rd.isConnected&&st.book===id&&+st.unit===+u&&(halComm(id,u,U,id.startsWith("t_")?"B":"H")||halComm(id,u,U,"U")||halComm(id,u,U,"T")||halComm(id,u,U,"F")||halComm(id,u,U,"G")||halComm(id,u,U,"R")))keepPos(()=>drawText0(U,rd,id,u))})}
   {const k=id.startsWith("g_")?"fwd":/^(m_|tos_|y_)/.test(id)?"rev":null;if(k&&!(k==="fwd"?MBF:(MBR&&MBH&&(MBY||!id.startsWith("y_"))))){Promise.all(k==="fwd"?[loadMB(k)]:[loadMB(k),loadMB("hal")].concat(id.startsWith("y_")?[loadMB("yf")]:[])).then(()=>{const st=cur();if(rd.isConnected&&st.book===id&&+st.unit===+u&&mbComm(id,u,U))keepPos(()=>drawText0(U,rd,id,u))})}}
+  if(/^(g_|m_|y_|tos_|rif_)/.test(id)&&!PEOPLE){loadPeople().then(()=>{const st=cur();if(rd.isConnected&&st.book===id&&+st.unit===+u)keepPos(()=>drawText0(U,rd,id,u))}).catch(()=>{})}
   if(SHY_BOOKS.includes(id)&&!SHY[id]){loadSHY(id).then(()=>{const st=cur();if(rd.isConnected&&st.book===id&&+st.unit===+u&&shyComm(id,u,U))keepPos(()=>drawText0(U,rd,id,u))})}
   if(id==="u_menorat"&&!MTR){loadMTR().then(()=>{const st=cur();if(rd.isConnected&&st.book===id&&+st.unit===+u&&mtrComm(id,u,U))keepPos(()=>drawText0(U,rd,id,u))})}
   if((id==="u_menorat"||id.startsWith("g_"))&&!MMG){loadMMG().then(()=>{const st=cur();if(rd.isConnected&&st.book===id&&+st.unit===+u&&mmgComm(id,u,U))keepPos(()=>drawText0(U,rd,id,u))})}
@@ -1400,14 +1438,14 @@ function sagesBox(rd){const gc=rd.querySelector(".dg");if(!gc)return;if(!PEOPLE|
   box.append(el("summary",null,"החכמים כאן ("+seen.size+") · por generación"));
   [...groups.values()].sort((a,b)=>a.k-b.k).forEach(g=>{const row=el("div","sgrow");row.append(el("span","sglab",g.lab));const L=el("span","sglist");
     g.items.sort((a,b)=>b.n-a.n).forEach(x=>{const c=el("button","sgchip",x.name+(x.n>1?" ×"+x.n:""));c.type="button";c.onclick=()=>openSage(x.name,x.p?x.p.id:null);L.append(c)});row.append(L);box.append(row)});
-  gc.prepend(box)}
+  /* reemplazado por la pestaña 👥 חכמים */}
 function unitSig(){const s=cur();return s.book+"|"+s.unit+"|"+JSON.stringify(docs.filter(d=>(d.book===s.book&&String(d.unit)===String(s.unit))||d.id==="p_"+s.book).map(d=>[d.id,d.updated||d.at||0,d.text||"",d.done?d.done[s.unit]||0:0]))}
 ["touchstart","touchmove","wheel","keydown","pointerdown"].forEach(ev=>addEventListener(ev,()=>{window.__keepY=null},{passive:true,capture:true}));
 function keepPos(fn){const y=scrollY;const rc=document.querySelector(".dr");const ry=rc?rc.scrollTop:0;const lock=Date.now();window.__keepY={y,ry,until:lock+4000};fn();
   const restore=()=>{const k=window.__keepY;if(!k||Date.now()>k.until)return;if(Math.abs(scrollY-k.y)>4)scrollTo(0,k.y);const r2=document.querySelector(".dr");if(r2&&k.ry&&Math.abs(r2.scrollTop-k.ry)>4){r2.dataset.man="1";r2.dataset.mt=Date.now();r2.scrollTop=k.ry}};
   restore();requestAnimationFrame(restore);setTimeout(restore,120);setTimeout(restore,400);setTimeout(restore,900);setTimeout(restore,1800);setTimeout(restore,3000)}
 function drawText0(U,rd,id,u){if(punct==="s"&&id.startsWith("g_")&&!PUNC[id+"|"+u+"|v"])puncLoad(id,u).then(ok=>{const st=cur();if(ok&&rd.isConnected&&st.book===id&&+st.unit===+u)keepPos(()=>drawText0(U,rd,id,u))});try{window.__usig=unitSig()}catch(e){}drawTextCore(U,rd,id,u);addHaft(rd,id,u);if(curNameMode&&!hide["__rab"])sagesBox(rd)}
-function drawTextCore(U,rd,id,u){rd.innerHTML="";curTermMode=(isDaf(id)||["k_darkhei","k_chajes","k_sherira","k_rambam"].includes(id))?1:0;if(isDaf(id))LS("pinkas-lastg",id);sidePanel.extra=id.startsWith("t_")?[mineComm(id,u,U),stzComm(id,u,U),trnComm(id,u,U),midComm(id,u,U),halComm(id,u,U,"B"),halComm(id,u,U,"U")].filter(Boolean):[mineComm(id,u,U),shyComm(id,u,U),rifComm(id,u,U),ymbComm(id,u,U),yhalComm(id,u,U),mbComm(id,u,U),mmgComm(id,u,U),mtrComm(id,u,U),halComm(id,u,U,"U"),halComm(id,u,U,"R"),halComm(id,u,U,"G"),halComm(id,u,U,"F"),halComm(id,u,U,"H"),halComm(id,u,U,"T"),smzComm(id,u),chnComm(id,u)].filter(Boolean);const b=CAT[id];curNameMode=(isDaf(id)||catOf(id)==="yer")?2:catOf(id)==="mishna"?1:0;curAnch=anchorMap(id,u);const vis=(U.c||[]).filter(c=>!hide[c[0]]);const inl=inlineMap(id,u);const cat=catOf(id);
+function drawTextCore(U,rd,id,u){rd.innerHTML="";curTermMode=(isDaf(id)||["k_darkhei","k_chajes","k_sherira","k_rambam"].includes(id))?1:0;if(isDaf(id))LS("pinkas-lastg",id);sidePanel.extra=id.startsWith("t_")?[mineComm(id,u,U),stzComm(id,u,U),trnComm(id,u,U),midComm(id,u,U),halComm(id,u,U,"B"),halComm(id,u,U,"U")].filter(Boolean):[mineComm(id,u,U),sagesComm(id,u,U),shyComm(id,u,U),rifComm(id,u,U),ymbComm(id,u,U),yhalComm(id,u,U),mbComm(id,u,U),mmgComm(id,u,U),mtrComm(id,u,U),halComm(id,u,U,"U"),halComm(id,u,U,"R"),halComm(id,u,U,"G"),halComm(id,u,U,"F"),halComm(id,u,U,"H"),halComm(id,u,U,"T"),smzComm(id,u),chnComm(id,u)].filter(Boolean);const b=CAT[id];curNameMode=(isDaf(id)||catOf(id)==="yer")?2:catOf(id)==="mishna"?1:0;curAnch=anchorMap(id,u);const vis=(U.c||[]).filter(c=>!hide[c[0]]);const inl=inlineMap(id,u);const cat=catOf(id);
   const daf=isDaf(id);function flow(from,to,lead,T){let p=el("p");for(let i=from;i<to;i++){const t=U.t[i];if(!t)continue;if(daf&&/^\s*(מתני[׳']|גמ[׳'])/.test(t)&&p.childNodes.length){T.append(p);p=el("p")}if(lead)p.append(lead(i));p.append(segSpan(i,t),document.createTextNode(" "));if(daf&&/:\s*$/.test(t)&&i<to-1){T.append(p);T.append(el("div","sug"));p=el("p");continue}
       if(inl[i]){T.append(p);T.append(inlBlock(inl[i]));p=el("p")}}if(p.childNodes.length)T.append(p)}
   const HN={};for(let i=0;i<U.t.length;i++)HN[heNum(i+1)]=[i,i+1];
@@ -1623,9 +1661,15 @@ async function drawSagesHome(v){v.append(el("div","gh","חכמי התלמוד ל
   const box=el("div","genlist");v.append(box);box.append(el("div","loading","Cargando…"));
   try{await loadPeople()}catch(e){box.innerHTML="";box.append(el("div","loading","No se pudo cargar la lista de sabios."));return}
   box.innerHTML="";const groups={};Object.values(PEOPLE).forEach(p=>{const g=p.gen||"X";(groups[g]=groups[g]||[]).push(p)});
-  const order=Object.keys(groups).sort((a,b)=>{const r=k=>k==="X"?9:{Z:0,T:1,A:2}[k[0]];return r(a)-r(b)||(+a.slice(1)||0)-(+b.slice(1)||0)});
-  order.forEach(g=>{box.append(el("div","gh",g==="X"?"חכמים נוספים (תנאים ואחרים, בלי דור en los datos)":GEN(g)));const m=el("ul","rows");
-    groups[g].sort((a,b)=>(a.he||"").localeCompare(b.he||"","he")).forEach(p=>m.append(row(p.he||p.en,null,cnt((p.lf||[]).length||(p.tg||[]).length?"מסורת":""),()=>openSage(p.he,p.id))));box.append(m)});
+  const intro=el("div","sgleg");intro.append(el("p","tiny","La cadena de la Torá oral en 4 épocas: los זוגות (pares de maestros, antes del año 0), los תנאים (los sabios de la משנה, hasta ~220), y los אמוראים (los sabios de la גמרא, ~220–500), en ארץ ישראל y en בבל. Toca un nombre para ver de quién aprendió y a quién enseñó."));
+  const lg=el("div","sgbox");[["sgz","זוגות"],["sgt","תנאים"],["sgi","אמוראים · א״י"],["sgb","אמוראים · בבל"]].forEach(([c,n])=>lg.append(el("span","sgdot "+c,n)));intro.append(lg);box.append(intro);
+  const order=Object.keys(groups).sort((a,b)=>{const r=k=>k==="X"?9:{Z:0,T:1,A:2}[k[0]];return r(a)-r(b)||(a==="TA"?6.5:+a.slice(1)||0)-(b==="TA"?6.5:+b.slice(1)||0)});
+  const era={Z:"הזוגות",T:"התנאים",A:"האמוראים"};let last="";
+  order.forEach(g=>{if(g==="X")return;const e=g==="TA"?"T":g[0];if(e!==last){box.append(el("div","gh","תקופת "+era[e]));last=e}
+    const card=el("div","sgcard");const h=el("div","sgch");h.append(el("b",null,g==="TA"?"דור המעבר":g[0]==="Z"?"זוג "+heNumG(+g.slice(1)):"דור "+heNumG(+g.slice(1))),el("span","tiny"," ‎("+(GYRS[g]||"")+")"));card.append(h);
+    const L=groups[g].sort((a,b)=>((b.tg||[]).length+(b.lf||[]).length)-((a.tg||[]).length+(a.lf||[]).length));
+    if(g[0]==="A"){[["EI","ארץ ישראל"],["B","בבל"]].forEach(([pl,n])=>{const LL=L.filter(p=>p.pl===pl);if(!LL.length)return;const r=el("div","sgbox");r.append(el("span","tiny",n+": "));LL.forEach(p=>r.append(sageChip(p.id)));card.append(r)})}
+    else{const r=el("div","sgbox");L.forEach(p=>r.append(sageChip(p.id)));card.append(r)}box.append(card)});
   v.append(el("p","tiny","Generaciones, maestros y alumnos: datos de Sefaria. Historia de cada sabio: סדר הדורות (ר׳ יחיאל היילפרין), «סדר תנאים ואמוראים»."))}
 let sageSeq=0;
 function openSage(q,pid){$("r-q").value=q||"";openSheet("rSheet");sageSearch(q,pid);if(!q)setTimeout(()=>$("r-q").focus(),30)}
