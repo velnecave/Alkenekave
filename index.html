@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1c3faa"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="על כן נקוה לך">
-<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1797730464"</script><script src="shim.js"></script><script src="sync.js"></script>
+<style>[hidden]{display:none!important}body{margin:0}</style></head><body><script>window.__VER="1797786895"</script><script src="shim.js"></script><script src="sync.js"></script>
 <title>על כן נקוה לך</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Noto+Serif+Hebrew:wght@400;500;700&family=David+Libre:wght@400;500;700&family=Noto+Sans+Hebrew:wght@400;500;600&family=Noto+Rashi+Hebrew:wght@400;600&display=swap">
@@ -717,7 +717,7 @@ function vHome(v){
     if(docs.length&&downloads){const b=el("button","btn","Pasar lo que escribí aquí a la app");b.onclick=async()=>{await exportBackup();toast("Ahora abre la app → Inicio → «Cargar un respaldo» y elige el archivo.")};bx.append(b)}v.append(bx)}
   v.append(el("div","gh","ספרייה"));const m=el("ul","rows");
   m.append(row("🔎 Buscador de הלכות","Busca un tema (español o hebreo) en el רמב״ם y el שולחן ערוך",null,()=>go({v:"halsearch"})));
-  m.append(row("🎨 Dibujos de la Torá","Vayikrá y Bamidbar: korbanot, Yom Kipur, el campamento, los masaot… junto a cada pasuk",null,()=>go({v:"dibujos"})));
+  m.append(row("🎨 Dibujos de la Torá","Vayejí, Vayikrá y Bamidbar: korbanot, Yom Kipur, el campamento, los masaot… junto a cada pasuk",null,()=>go({v:"dibujos"})));
   m.append(row("🖼️ תבנית המשכן וכליו","Láminas del Mishkán, sus kelim y los בגדי כהונה (תרומה · תצוה) – junto a cada pasuk",null,()=>go({v:"mishkan"})));
   m.append(row("לימוד יומי",null,null,()=>go({v:"daily"})));
   m.append(row("סידור","שחרית · מנחה · ערבית – עדות המזרח, corto",null,()=>go({v:"siddur"})));
@@ -1459,11 +1459,11 @@ function illOpen(i){const L=ILL||[];let k=i,zoom=false;const ov=el("div","mskov"
   const b=(t,f,ti)=>{const x=el("button","btn",t);x.type="button";if(ti)x.title=ti;x.onclick=ev=>{ev.stopPropagation();f()};return x};
   top.append(b("✕",()=>ov.remove(),"Cerrar"),b("‹ Anterior",()=>{k=(k-1+L.length)%L.length;zoom=false;draw()}),b("Siguiente ›",()=>{k=(k+1)%L.length;zoom=false;draw()}),b("🔍",()=>{zoom=!zoom;const d=box.firstChild;if(d)d.classList.toggle("z",zoom)},"Acercar"),b("📖 Ir al pasuk",()=>{const e=L[k];ov.remove();go({v:"unit",book:e.b,unit:e.c,seg:e.v-1})}));
   ov.append(top,cap,box);ov.onkeydown=ev=>{if(ev.key==="Escape")ov.remove()};ov.tabIndex=-1;document.body.append(ov);ov.focus();draw()}
-const ILLB={t_Leviticus:"ויקרא",t_Numbers:"במדבר"};function illComm(id,u,U){if(!ILLB[id])return null;if(!ILL)return null;
+const ILLB={t_Genesis:"בראשית",t_Leviticus:"ויקרא",t_Numbers:"במדבר"};function illComm(id,u,U){if(!ILLB[id])return null;if(!ILL)return null;
   const by={};ILL.forEach((e,i)=>{if(e.b!==id)return;[[e.c,e.v]].concat(e.x||[]).forEach(([c,v])=>{if(c===+u)(by[v]=by[v]||[]).push(i)})});const ks=Object.keys(by).map(Number).sort((a,b)=>a-b);if(!ks.length)return null;
   const out=ks.map(v=>[v-1,()=>{const d=el("div");d.append(el("div","xrt","פסוק "+heNum(v)));by[v].forEach(i=>{const e=ILL[i];const c=el("div","mskcard");const s=illBox(e);s.onclick=ev=>{ev.stopPropagation();illOpen(i)};{const m=el("div","mskt",e.cap);m.dir="ltr";m.style.textAlign="left";c.append(s,m)}d.append(c)});return d}]);
   out.unshift([out[0][0],()=>{const d=el("div","tiny","Dibujos para entender el pasuk, con la fuente abajo. Toca uno para verlo grande.");d.dir="ltr";d.style.textAlign="left";const g=el("button","xgo","Ver todos ›");g.type="button";g.onclick=ev=>{ev.stopPropagation();go({v:"dibujos"})};d.append(document.createTextNode(" "),g);return d}]);return ["🎨 Dibujos",out]}
-function vDibujos(v){$("title").textContent="🎨 Dibujos de la Torá";v.append(el("h2",null,"Dibujos de la Torá"));const p=el("p","tiny","Dibujos sencillos para entender los pesukim de Vayikrá y Bamidbar. Cada uno lleva su fuente. Toca uno para verlo grande.");p.dir="ltr";v.append(p);
+function vDibujos(v){$("title").textContent="🎨 Dibujos de la Torá";v.append(el("h2",null,"Dibujos de la Torá"));const p=el("p","tiny","Dibujos sencillos para entender los pesukim: Vayejí (con las palabras difíciles de las berajot de Yaakov), Vayikrá y Bamidbar. Cada uno lleva su fuente. Toca uno para verlo grande.");p.dir="ltr";v.append(p);
   const nav=el("div","msknav");v.append(nav);const G={};illLoad().then(L=>{Object.keys(ILLB).forEach(bk=>{const h=el("h3","mskh",ILLB[bk]);v.append(h);const jb=el("button","stab",ILLB[bk]);jb.type="button";jb.onclick=()=>h.scrollIntoView({behavior:"smooth"});nav.append(jb);G[bk]=el("div","illgrid");v.append(G[bk])});L.forEach((e,i)=>{const gr=G[e.b];if(!gr)return;const c=el("button","mskth");c.type="button";c.append(illBox(e),el("span",null,e.t),el("small",null,ILLB[e.b]+" "+heNum(e.c)+":"+heNum(e.v)));c.querySelector("span").dir="ltr";c.onclick=()=>illOpen(i);gr.append(c)})})}
 function vMishkan(v){$("title").textContent="🖼️ תבנית המשכן וכליו";v.append(el("h2",null,"תבנית המשכן וכליו"));const p=el("p","tiny","Láminas del libro, ordenadas como en la Torá (תרומה · תצוה · כי תשא, שמות כה–ל). Toca una para verla grande; desde ahí puedes ir al pasuk.");p.dir="ltr";v.append(p);
   const nav=el("div","msknav");v.append(nav);
